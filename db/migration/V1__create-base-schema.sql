@@ -39,8 +39,8 @@ CREATE TABLE events (
     slug VARCHAR(255) UNIQUE NOT NULL,
     description TEXT,
     event_type ENUM('SIMPLE', 'ORDER', 'TOKEN') NOT NULL DEFAULT 'SIMPLE',
-    start_date DATETIME NOT NULL,
-    end_date DATETIME NOT NULL,
+    start_date DATETIME,
+    end_date DATETIME,
     status ENUM('PLANNING', 'ACTIVE', 'FINISHED') NOT NULL DEFAULT 'PLANNING',
     valid TINYINT NOT NULL
 );
