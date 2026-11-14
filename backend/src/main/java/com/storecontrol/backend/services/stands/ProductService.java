@@ -40,6 +40,7 @@ public class ProductService {
   public Product createProduct(RequestCreateProduct request) {
     Voluntary manager = (Voluntary) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
     validation.checkNameDuplication(request.productName());
+    validation.checkCodeDuplication(request.productCode());
     validation.checkProductBelongsManagerStand(request.standUuid(), manager);
     Map<UUID, Product> productMap = listProductsAsMap(request.standUuid());
     validation.checkProductIncludedOnComboBelongsStand(request.includedProductsCombo(), productMap);
@@ -92,6 +93,7 @@ public class ProductService {
   public Product updateProduct(RequestUpdateProduct request) {
     Voluntary manager = (Voluntary) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
     validation.checkNameDuplication(request.productName());
+    validation.checkCodeDuplication(request.productCode());
     validation.checkProductBelongsManagerStand(request.standUuid(), manager);
     var product = safeTakeProductByUuid(request.uuid());
 

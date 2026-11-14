@@ -15,8 +15,8 @@ public record RequestUpdateProduct(
     @Pattern(regexp = "^[\\p{L}\\p{N} /:;,.!()?\\-]*$", message = "{request.validation.updateProduct.productName.pattern}")
     String productName,
 
-    @Positive(message = "{request.validation.updateProduct.productCode.positive}")
-    Integer productCode,
+    @Pattern(regexp = "^[\\p{L}\\p{N}-]*$", message = "{request.validation.updateProduct.productCode.pattern}")
+    String productCode,
 
     Set<UUID> tagsUuid,
 

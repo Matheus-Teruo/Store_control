@@ -34,6 +34,19 @@ public class ProductValidation {
     }
   }
 
+  public void checkCodeDuplication(String productCode) {
+    if (repository.existsByProductCode(productCode)) {
+      throw new InvalidDatabaseInsertionException(
+          MessageResolver.getInstance().getMessage("validation.product.checkCode.nameDuplication.error"),
+          MessageResolver.getInstance().getMessage("validation.product.checkCode.nameDuplication.message"),
+          Map.of(
+              MessageResolver.getInstance().getMessage("validation.product.checkCode.nameDuplication.field"),
+              productCode
+          )
+      );
+    }
+  }
+
   public void checkProductBelongsManagerStand(UUID standUuid, Voluntary manager) {
     if (manager.getVoluntaryRole().isNotAdmin()) {
       if (!manager.getFunction().getUuid().equals(standUuid)) {

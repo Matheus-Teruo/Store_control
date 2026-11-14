@@ -32,6 +32,8 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
 
   boolean existsByProductName(String productName);
 
+  boolean existsByProductCode(String productCode);
+
   @Query("SELECT CASE WHEN COUNT(pc) > 0 THEN true ELSE false END " +
       "FROM ProductCombo pc WHERE pc.productComboId.productIncluded.uuid = :productIncludedUuid")
   boolean existsByIncludedProductUuid(UUID productIncludedUuid);

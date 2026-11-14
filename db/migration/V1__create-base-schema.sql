@@ -76,7 +76,7 @@ CREATE TABLE cards (
 CREATE TABLE products (
     uuid BINARY(16) PRIMARY KEY,
     product_name VARCHAR(255) UNIQUE NOT NULL,
-    product_code INT NOT NULL,
+    product_code VARCHAR(255) UNIQUE NOT NULL,
     summary VARCHAR(255),
     description TEXT,
     combo TINYINT NOT NULL,

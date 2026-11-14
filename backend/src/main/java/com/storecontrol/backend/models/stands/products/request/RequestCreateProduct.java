@@ -14,8 +14,8 @@ public record RequestCreateProduct(
     String productName,
 
     @NotNull(message = "{request.validation.createProduct.productCode.notNull}")
-    @Positive(message = "{request.validation.createProduct.productCode.positive}")
-    Integer productCode,
+    @Pattern(regexp = "^[\\p{L}\\p{N}-]*$", message = "{request.validation.createProduct.productCode.pattern}")
+    String productCode,
 
     Set<UUID> tagsUuid,
 
