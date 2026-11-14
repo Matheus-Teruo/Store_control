@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 
 public record RequestUpdateStand(
-    @NotNull(message = "{request.validation.updateStand.uuid.notnull}")
+    @NotNull(message = "{request.validation.updateStand.uuid.notNull}")
     UUID uuid,
 
     @Size(min = 3, message = "{request.validation.updateStand.standName.size}")

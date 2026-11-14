@@ -6,21 +6,21 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 public record RequestCustomerFinalization(
-    @NotNull(message = "{request.validation.customer.donationValue.notnull}")
+    @NotNull(message = "{request.validation.customer.donationValue.notNull}")
     @PositiveOrZero(message = "{request.validation.customer.donationValue.positiveOrZero}")
     @Digits(integer = 5, fraction = 2, message = "{request.validation.customer.donationValue.digits}")
     BigDecimal donationValue,
 
-    @NotNull(message = "{request.validation.customer.refundValue.notnull}")
+    @NotNull(message = "{request.validation.customer.refundValue.notNull}")
     @PositiveOrZero(message = "{request.validation.customer.refundValue.positiveOrZero}")
     @Digits(integer = 5, fraction = 2, message = "{request.validation.customer.refundValue.digits}")
     BigDecimal refundValue,
 
-    @NotNull(message = "{request.validation.customer.cardId.notnull}")
+    @NotNull(message = "{request.validation.customer.cardId.notNull}")
     @Pattern(regexp = "^[A-Za-z0-9]{15}$", message = "{request.validation.customer.cardId.pattern}")
     String cardId,
 
-    @NotNull(message = "{request.validation.customer.registerUuid.notnull}")
+    @NotNull(message = "{request.validation.customer.registerUuid.notNull}")
     UUID registerUuid
 ) {
 }

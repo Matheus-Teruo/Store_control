@@ -8,21 +8,21 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 public record RequestCreateItem(
-    @NotNull(message = "{request.validation.createItem.productUuid.notnull}")
+    @NotNull(message = "{request.validation.createItem.productUuid.notNull}")
     UUID productUuid,
 
-    @NotNull(message = "{request.validation.createItem.quantity.notnull}")
+    @NotNull(message = "{request.validation.createItem.quantity.notNull}")
     Integer quantity,
 
     @PositiveOrZero(message = "{request.validation.createItem.delivered.positiveOrZero}")
     Integer delivered,
 
-    @NotNull(message = "{request.validation.createItem.unitPrice.notnull}")
+    @NotNull(message = "{request.validation.createItem.unitPrice.notNull}")
     @PositiveOrZero(message = "{request.validation.createItem.unitPrice.positiveOrZero}")
     @Digits(integer = 5, fraction = 2, message = "{request.validation.createItem.unitPrice.digits}")
     BigDecimal unitPrice,
 
-    @NotNull(message = "{request.validation.createItem.discount.notnull}")
+    @NotNull(message = "{request.validation.createItem.discount.notNull}")
     @PositiveOrZero(message = "{request.validation.createItem.discount.positiveOrZero}")
     @Digits(integer = 5, fraction = 2, message = "{request.validation.createItem.discount.digits}")
     BigDecimal discount

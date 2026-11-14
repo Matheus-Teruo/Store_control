@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.UUID;
 
 public record RequestUpdateProduct(
-    @NotNull(message = "{request.validation.updateProduct.uuid.notnull}")
+    @NotNull(message = "{request.validation.updateProduct.uuid.notNull}")
     UUID uuid,
 
     @Size(min = 3, message = "{request.validation.updateProduct.productName.size}")
@@ -28,7 +28,7 @@ public record RequestUpdateProduct(
     @Pattern(regexp = "^[\\p{L}\\p{N} /:;,.!()?\\-]*$", message = "{request.validation.updateProduct.description.pattern}")
     String description,
 
-    @NotNull(message = "{request.validation.updateProduct.comboProducts.notnull}")
+    @NotNull(message = "{request.validation.updateProduct.comboProducts.notNull}")
     List<RequestCreateProductCombo> includedProductsCombo,
 
     @PositiveOrZero(message = "{request.validation.updateProduct.price.positiveOrZero}")
@@ -42,7 +42,7 @@ public record RequestUpdateProduct(
     @PositiveOrZero(message = "{request.validation.updateProduct.stock.positiveOrZero}")
     Integer stock,
 
-    @NotNull(message = "{request.validation.updateProduct.standUuid.notnull}")
+    @NotNull(message = "{request.validation.updateProduct.standUuid.notNull}")
     UUID standUuid
 ) {
 }

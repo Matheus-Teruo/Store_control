@@ -6,13 +6,13 @@ import java.util.List;
 import java.util.UUID;
 
 public record RequestUpdatePurchase(
-    @NotNull(message = "{request.validation.updatePurchase.uuid.notnull}")
+    @NotNull(message = "{request.validation.updatePurchase.uuid.notNull}")
     UUID uuid,
 
-    @NotNull(message = "{request.validation.updatePurchase.cardId.notnull")
+    @NotNull(message = "{request.validation.updatePurchase.cardId.notNull")
     String cardId,
 
-    @NotNull(message = "{request.validation.updatePurchase.items.notnull}")
+    @NotNull(message = "{request.validation.updatePurchase.items.notNull}")
     List<RequestUpdateItem> items
 ) {
 }

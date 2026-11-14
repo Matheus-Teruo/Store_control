@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.UUID;
 
 public record RequestCreateTrade(
-    @NotNull(message = "{request.validation.createRecharge.rechargeValue.notnull}")
+    @NotNull(message = "{request.validation.createRecharge.rechargeValue.notNull}")
     @PositiveOrZero(message = "{request.validation.createRecharge.rechargeValue.positiveOrZero}")
     @Digits(integer = 5, fraction = 2, message = "{request.validation.createRecharge.rechargeValue.digits}")
     BigDecimal rechargeValue,
@@ -21,11 +21,11 @@ public record RequestCreateTrade(
     @Pattern(regexp = "^[A-Za-z0-9]{15}$", message = "{request.validation.createRecharge.cardId.pattern}")
     String cardId,
 
-    @NotNull(message = "{request.validation.createPurchase.standUuid.notnull}")
+    @NotNull(message = "{request.validation.createPurchase.standUuid.notNull}")
     UUID standUuid,
 
     @Valid
-    @NotNull(message = "{request.validation.createPurchase.items.notnull}")
+    @NotNull(message = "{request.validation.createPurchase.items.notNull}")
     List<RequestCreateItem> items
 ) {
 }

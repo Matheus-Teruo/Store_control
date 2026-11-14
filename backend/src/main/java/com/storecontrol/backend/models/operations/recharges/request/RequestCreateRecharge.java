@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 public record RequestCreateRecharge(
-    @NotNull(message = "{request.validation.createRecharge.rechargeValue.notnull}")
+    @NotNull(message = "{request.validation.createRecharge.rechargeValue.notNull}")
     @PositiveOrZero(message = "{request.validation.createRecharge.rechargeValue.positiveOrZero}")
     @Digits(integer = 5, fraction = 2, message = "{request.validation.createRecharge.rechargeValue.digits}")
     BigDecimal rechargeValue,
@@ -18,7 +18,7 @@ public record RequestCreateRecharge(
     @Pattern(regexp = "^[A-Za-z0-9]{15}$", message = "{request.validation.createRecharge.cardId.pattern}")
     String cardId,
 
-    @NotNull(message = "{request.validation.createRecharge.registerUuid.notnull}")
+    @NotNull(message = "{request.validation.createRecharge.registerUuid.notNull}")
     UUID registerUuid
 ) {
 }

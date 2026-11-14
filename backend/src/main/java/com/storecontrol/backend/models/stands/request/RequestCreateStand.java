@@ -13,7 +13,7 @@ public record RequestCreateStand(
     @Pattern(regexp = "^[\\p{L}\\p{N} ]*$", message = "{request.validation.createStand.standName.pattern}")
     String standName,
 
-    @NotNull(message = "{request.validation.createStand.associationUuid.notnull}")
+    @NotNull(message = "{request.validation.createStand.associationUuid.notNull}")
     UUID associationUuid
 ) {
 }

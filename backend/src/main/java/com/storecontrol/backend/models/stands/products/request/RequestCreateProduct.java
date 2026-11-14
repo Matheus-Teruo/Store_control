@@ -27,10 +27,10 @@ public record RequestCreateProduct(
     @Pattern(regexp = "^[\\p{L}\\p{N} /:;,.!()?\\-]*$", message = "{request.validation.createProduct.description.pattern}")
     String description,
 
-    @NotNull(message = "{request.validation.createProduct.comboProducts.notnull}")
+    @NotNull(message = "{request.validation.createProduct.comboProducts.notNull}")
     List<RequestCreateProductCombo> includedProductsCombo,
 
-    @NotNull(message = "{request.validation.createProduct.price.notnull}")
+    @NotNull(message = "{request.validation.createProduct.price.notNull}")
     @PositiveOrZero(message = "{request.validation.createProduct.price.positiveOrZero}")
     @Digits(integer = 5, fraction = 2, message = "{request.validation.createProduct.price.digits}")
     BigDecimal price,
@@ -38,7 +38,7 @@ public record RequestCreateProduct(
     @PositiveOrZero(message = "{request.validation.createProduct.stock.positiveOrZero}")
     Integer stock,
 
-    @NotNull(message = "{request.validation.createProduct.standUuid.notnull}")
+    @NotNull(message = "{request.validation.createProduct.standUuid.notNull}")
     UUID standUuid
 ) {
 }

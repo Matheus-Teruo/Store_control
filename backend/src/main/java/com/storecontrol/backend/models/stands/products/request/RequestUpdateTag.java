@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 
 public record RequestUpdateTag(
-    @NotNull(message = "{request.validation.updateProductTag.uuid.notnull}")
+    @NotNull(message = "{request.validation.updateProductTag.uuid.notNull}")
     UUID uuid,
 
     @Size(min = 3, message = "{request.validation.updateProductTag.tagName.size}")

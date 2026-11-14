@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 public record RequestCreateTransaction(
-    @NotNull(message = "{request.validation.createTransaction.amount.notnull}")
+    @NotNull(message = "{request.validation.createTransaction.amount.notNull}")
     @Positive(message = "{request.validation.createTransaction.amount.positive}")
     @Digits(integer = 5, fraction = 2, message = "{request.validation.createTransaction.amount.digits}")
     BigDecimal amount,
@@ -17,7 +17,7 @@ public record RequestCreateTransaction(
     @NotBlank(message = "{request.validation.createTransaction.transactionTypeEnum.notBlank}")
     String transactionTypeEnum,
 
-    @NotNull(message = "{request.validation.createTransaction.registerUuid.notnull}")
+    @NotNull(message = "{request.validation.createTransaction.registerUuid.notNull}")
     UUID registerUuid
 ) {
 }

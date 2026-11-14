@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.UUID;
 
 public record RequestVoluntaryRole(
-    @NotNull(message = "{request.validation.roleVoluntary.uuid.notnull}")
+    @NotNull(message = "{request.validation.roleVoluntary.uuid.notNull}")
     UUID uuid,
 
     @NotBlank(message = "{request.validation.roleVoluntary.voluntaryRole.notBlank}")

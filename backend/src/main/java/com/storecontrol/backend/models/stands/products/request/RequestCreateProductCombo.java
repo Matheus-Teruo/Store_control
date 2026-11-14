@@ -6,7 +6,7 @@ import jakarta.validation.constraints.PositiveOrZero;
 import java.util.UUID;
 
 public record RequestCreateProductCombo(
-    @NotNull(message = "{request.validation.createCombo.includedUuid.notnull}")
+    @NotNull(message = "{request.validation.createCombo.includedUuid.notNull}")
     UUID productIncludedUuid,
 
     @PositiveOrZero(message = "{request.validation.createCombo.quantity.positiveOrZero}")

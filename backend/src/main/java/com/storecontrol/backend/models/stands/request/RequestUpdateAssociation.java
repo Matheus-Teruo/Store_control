@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 
 public record RequestUpdateAssociation(
-    @NotNull(message = "{request.validation.updateAssociation.uuid.notnull}")
+    @NotNull(message = "{request.validation.updateAssociation.uuid.notNull}")
     UUID uuid,
 
     @Size(min = 3, message = "{request.validation.updateAssociation.associationName.size}")

@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 
 public record RequestUpdateVoluntary(
-    @NotNull(message = "{request.validation.updateVoluntary.uuid.notnull}")
+    @NotNull(message = "{request.validation.updateVoluntary.uuid.notNull}")
     UUID uuid,
 
     @Size(min = 3, message = "{request.validation.updateVoluntary.username.size}")

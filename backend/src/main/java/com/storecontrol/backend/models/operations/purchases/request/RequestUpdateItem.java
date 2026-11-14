@@ -6,7 +6,7 @@ import jakarta.validation.constraints.PositiveOrZero;
 import java.util.UUID;
 
 public record RequestUpdateItem(
-    @NotNull(message = "{request.validation.updateItem.productUuid.notnull}")
+    @NotNull(message = "{request.validation.updateItem.productUuid.notNull}")
     UUID productUuid,
 
     @PositiveOrZero(message = "{request.validation.updateItem.delivered.positiveOrZero}")
