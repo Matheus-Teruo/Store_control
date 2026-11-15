@@ -5,7 +5,7 @@ import com.storecontrol.backend.models.users.User;
 import com.storecontrol.backend.models.users.request.LoginUserRequest;
 import com.storecontrol.backend.models.users.request.SignupUserRequest;
 import com.storecontrol.backend.models.users.response.ResponseUser;
-import com.storecontrol.backend.services.users.UserService;
+import com.storecontrol.backend.services.users.OnboardingUseCase;
 
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,14 +29,14 @@ public class AuthController {
 
   private final AuthenticationManager manager;
   private final TokenServiceConfig tokenService;
-  private final UserService service;
+  private final OnboardingUseCase onboardingUseCase;
 
   @PostMapping("/signup")
   public ResponseEntity<ResponseUser> signup(
       @RequestBody @Valid
       SignupUserRequest request,
       HttpServletResponse response) {
-    var user = service.createUser(request);
+    var user = onboardingUseCase.execute(request);
 
     var authenticationToken = new UsernamePasswordAuthenticationToken(request.username(), request.password());
     var authentication = manager.authenticate(authenticationToken);

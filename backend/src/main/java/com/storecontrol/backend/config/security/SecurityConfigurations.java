@@ -126,7 +126,8 @@ public class SecurityConfigurations {
 
   private static final String[] AUTHORIZED_PUT_ENDPOINTS_LOGGED = {
       "/purchases",
-      "/volunteers"
+      "/volunteers",
+      "/users"
   };
 
   private static final String[] AUTHORIZED_DELETE_ENDPOINTS_LOGGED = {
@@ -137,6 +138,7 @@ public class SecurityConfigurations {
   };
 
   private static final String[] AUTHORIZED_GET_ENDPOINTS_MANAGEMENT = {
+      "/users/list",
       "/volunteers",
       "/volunteers/list",
       "/associations/list",
