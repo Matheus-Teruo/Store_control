@@ -5,7 +5,7 @@ import com.storecontrol.backend.infra.exceptions.InvalidDatabaseInsertionExcepti
 import com.storecontrol.backend.models.stands.products.Product;
 import com.storecontrol.backend.models.stands.products.request.RequestCreateProductCombo;
 import com.storecontrol.backend.models.stands.products.request.RequestUpdateProduct;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.repositories.stands.ProductRepository;
 import lombok.RequiredArgsConstructor;
 

@@ -2,13 +2,13 @@ package com.storecontrol.backend.controllers.volunteers;
 
 import com.storecontrol.backend.BaseTest;
 import com.storecontrol.backend.models.stands.Stand;
-import com.storecontrol.backend.models.volunteers.Voluntary;
-import com.storecontrol.backend.models.volunteers.request.RequestUpdateVoluntary;
-import com.storecontrol.backend.models.volunteers.request.RequestUpdateVoluntaryFunction;
-import com.storecontrol.backend.models.volunteers.request.RequestVoluntaryRole;
-import com.storecontrol.backend.models.volunteers.response.ResponseSummaryVoluntary;
-import com.storecontrol.backend.models.volunteers.response.ResponseVoluntary;
-import com.storecontrol.backend.services.volunteers.VoluntaryService;
+import com.storecontrol.backend.models.users.Voluntary;
+import com.storecontrol.backend.models.users.request.UpdateVoluntaryFunctionRequest;
+import com.storecontrol.backend.models.users.request.VoluntaryRoleRequest;
+import com.storecontrol.backend.models.users.response.ResponseSummaryVoluntary;
+import com.storecontrol.backend.models.users.response.ResponseVoluntary;
+import com.storecontrol.backend.services.users.VoluntaryService;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.data.domain.Page;
@@ -100,38 +100,15 @@ class VoluntaryTest extends BaseTest {
   }
 
   @Test
-  void testUpdateVoluntarySuccess() throws Exception {
-    // Given
-    Voluntary mockVoluntary = createVoluntaryEntity(UUID.randomUUID());
-    RequestUpdateVoluntary updateRequest = createRequestUpdateVoluntary(mockVoluntary.getUuid());
-
-    mockVoluntary.updateVoluntary(updateRequest, updateRequest.password(), true);
-    ResponseVoluntary expectedResponse = new ResponseVoluntary(mockVoluntary);
-
-    when(service.updateVoluntary(updateRequest)).thenReturn(mockVoluntary);
-
-    // When & Then
-    mockMvc.perform(put("/volunteers")
-            .contentType(MediaType.APPLICATION_JSON)
-            .content(toJson(updateRequest)))
-        .andExpect(status().isOk())
-        .andExpect(content().json(toJson(expectedResponse)));
-
-    // Verify interactions
-    verify(service, times(1)).updateVoluntary(updateRequest);
-    verifyNoMoreInteractions(service);
-  }
-
-  @Test
   void testUpdateFunctionsFromVoluntarySuccess() throws Exception {
     // Given
     Voluntary mockVoluntary = createVoluntaryEntity(UUID.randomUUID());
     Stand mockStand = createStandEntity(UUID.randomUUID());
-    RequestUpdateVoluntaryFunction updateRequest = createRequestUpdateVoluntaryFunction(
+    UpdateVoluntaryFunctionRequest updateRequest = createRequestUpdateVoluntaryFunction(
         mockVoluntary.getUuid(),
         mockStand.getUuid());
 
-    mockVoluntary.updateVoluntaryFunction(mockStand);
+    mockVoluntary.updateFunction(mockStand);
     ResponseVoluntary expectedResponse = new ResponseVoluntary(mockVoluntary);
 
     when(service.updateFunctionFromVoluntary(updateRequest)).thenReturn(mockVoluntary);
@@ -154,12 +131,12 @@ class VoluntaryTest extends BaseTest {
     String voluntaryRole = "management";
 
     Voluntary mockVoluntary = createVoluntaryEntity(UUID.randomUUID());
-    RequestVoluntaryRole updateRequest = createRequestUpdateVoluntaryRole(
+    VoluntaryRoleRequest updateRequest = createRequestUpdateVoluntaryRole(
         mockVoluntary.getUuid(),
         voluntaryRole
         );
 
-    mockVoluntary.updateVoluntaryRole(updateRequest);
+    mockVoluntary.updateRole(updateRequest);
     ResponseVoluntary expectedResponse = new ResponseVoluntary(mockVoluntary);
 
     when(service.updateVoluntaryRole(updateRequest)).thenReturn(mockVoluntary);

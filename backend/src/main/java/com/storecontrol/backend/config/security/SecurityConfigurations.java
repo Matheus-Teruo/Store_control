@@ -102,12 +102,12 @@ public class SecurityConfigurations {
   };
 
   private static final String[] AUTHORIZED_POST_ENDPOINTS_ALL = {
-      "/user/login",
-      "/user/signup"
+      "/auth/login",
+      "/auth/signup"
   };
 
   private static final String[] AUTHORIZED_GET_ENDPOINTS_LOGGED = {
-      "/user/check",
+      "/auth/check",
       "/purchases/last3",
       "/purchases/{uuid}",
       "/recharges/last3",
@@ -117,7 +117,7 @@ public class SecurityConfigurations {
   };
 
   private static final String[] AUTHORIZED_POST_ENDPOINTS_LOGGED = {
-      "/user/logout",
+      "/auth/logout",
       "/customers/finalize",
       "/purchases",
       "/recharges",

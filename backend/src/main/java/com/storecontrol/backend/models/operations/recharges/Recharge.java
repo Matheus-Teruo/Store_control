@@ -3,7 +3,7 @@ package com.storecontrol.backend.models.operations.recharges;
 import com.storecontrol.backend.models.operations.recharges.request.RequestCreateRecharge;
 import com.storecontrol.backend.models.customers.Customer;
 import com.storecontrol.backend.models.registers.Register;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.models.enumerate.PaymentType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

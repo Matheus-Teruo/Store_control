@@ -3,7 +3,8 @@ package com.storecontrol.backend.services.statistics.validation;
 import com.storecontrol.backend.config.language.MessageResolver;
 import com.storecontrol.backend.infra.exceptions.InvalidDatabaseInsertionException;
 import com.storecontrol.backend.models.stands.Stand;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
+
 import org.springframework.stereotype.Component;
 
 import java.util.Map;

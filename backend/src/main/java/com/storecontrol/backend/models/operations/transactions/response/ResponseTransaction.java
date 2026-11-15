@@ -1,7 +1,7 @@
 package com.storecontrol.backend.models.operations.transactions.response;
 
 import com.storecontrol.backend.models.registers.response.ResponseSummaryRegister;
-import com.storecontrol.backend.models.volunteers.response.ResponseSummaryVoluntary;
+import com.storecontrol.backend.models.users.response.ResponseSummaryVoluntary;
 import com.storecontrol.backend.models.enumerate.TransactionType;
 import com.storecontrol.backend.models.operations.transactions.Transaction;
 

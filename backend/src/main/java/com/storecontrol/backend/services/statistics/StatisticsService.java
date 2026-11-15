@@ -15,7 +15,7 @@ import com.storecontrol.backend.models.statistics.stands.StandGroup;
 import com.storecontrol.backend.models.statistics.stands.response.ResponseStandChart;
 import com.storecontrol.backend.models.statistics.stands.response.ResponseStandProductTotal;
 import com.storecontrol.backend.models.statistics.stands.response.ResponseStandTotal;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.repositories.operations.PurchaseRepository;
 import com.storecontrol.backend.repositories.operations.RechargeRepository;
 import com.storecontrol.backend.repositories.resgisters.RegisterRepository;

@@ -187,14 +187,14 @@ CREATE TABLE users (
     username VARCHAR(255) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
     fullname VARCHAR(255) UNIQUE NOT NULL,
-    users_role ENUM('ROLE_USER', 'ROLE_MANAGEMENT', 'ROLE_ADMIN') NOT NULL,
+    user_role ENUM('ROLE_USER', 'ROLE_MANAGEMENT', 'ROLE_ADMIN') NOT NULL,
     valid TINYINT NOT NULL
 );
 
 -- Table for volunteers
 CREATE TABLE volunteers (
     uuid BINARY(16) PRIMARY KEY,
-    event_uuid BINARY(16),
+    event_uuid BINARY(16) NOT NULL,
     function_uuid BINARY(16),
     related_association_uuid BINARY(16),
     voluntary_role ENUM('ROLE_VOLUNTARY', 'ROLE_MANAGEMENT', 'ROLE_ADMIN') NOT NULL,

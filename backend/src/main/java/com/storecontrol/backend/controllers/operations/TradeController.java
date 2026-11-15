@@ -5,9 +5,10 @@ import com.storecontrol.backend.models.operations.recharges.request.RequestCreat
 import com.storecontrol.backend.models.operations.trades.request.RequestCreateTrade;
 import com.storecontrol.backend.models.operations.trades.response.ResponseSummaryTrade;
 import com.storecontrol.backend.models.operations.trades.response.ResponseTrade;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.services.operations.TradeService;
-import com.storecontrol.backend.services.volunteers.VoluntaryService;
+import com.storecontrol.backend.services.users.VoluntaryService;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 

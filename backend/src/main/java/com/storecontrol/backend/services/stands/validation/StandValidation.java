@@ -2,7 +2,8 @@ package com.storecontrol.backend.services.stands.validation;
 
 import com.storecontrol.backend.config.language.MessageResolver;
 import com.storecontrol.backend.infra.exceptions.InvalidDatabaseInsertionException;
-import com.storecontrol.backend.repositories.volunteers.FunctionRepository;
+import com.storecontrol.backend.repositories.users.FunctionRepository;
+
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Component;

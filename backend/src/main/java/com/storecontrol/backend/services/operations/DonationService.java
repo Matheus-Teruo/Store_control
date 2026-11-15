@@ -4,7 +4,7 @@ import com.storecontrol.backend.models.customers.request.RequestCustomerFinaliza
 import com.storecontrol.backend.models.customers.Customer;
 import com.storecontrol.backend.models.operations.finalization.Donation;
 import com.storecontrol.backend.models.registers.Register;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.repositories.operations.DonationRepository;
 import com.storecontrol.backend.services.customers.component.CustomerFinalizationValidation;
 import com.storecontrol.backend.services.operations.validation.DonationValidation;

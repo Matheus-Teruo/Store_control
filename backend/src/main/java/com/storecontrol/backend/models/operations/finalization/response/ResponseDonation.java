@@ -1,8 +1,8 @@
 package com.storecontrol.backend.models.operations.finalization.response;
 
 import com.storecontrol.backend.models.customers.response.ResponseSummaryCustomer;
-import com.storecontrol.backend.models.volunteers.response.ResponseSummaryVoluntary;
 import com.storecontrol.backend.models.operations.finalization.Donation;
+import com.storecontrol.backend.models.users.response.ResponseSummaryVoluntary;
 
 import java.math.BigDecimal;
 import java.util.UUID;

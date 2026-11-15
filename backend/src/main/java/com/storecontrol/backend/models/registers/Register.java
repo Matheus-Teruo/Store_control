@@ -6,8 +6,9 @@ import com.storecontrol.backend.models.operations.transactions.Transaction;
 import com.storecontrol.backend.models.registers.request.RequestCreateRegister;
 import com.storecontrol.backend.models.registers.request.RequestUpdateRegister;
 import com.storecontrol.backend.models.stands.Stand;
-import com.storecontrol.backend.models.volunteers.Function;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Function;
+import com.storecontrol.backend.models.users.Voluntary;
+
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

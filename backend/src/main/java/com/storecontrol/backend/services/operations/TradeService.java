@@ -13,7 +13,7 @@ import com.storecontrol.backend.models.operations.trades.Trade;
 import com.storecontrol.backend.models.operations.trades.TradeView;
 import com.storecontrol.backend.models.stands.products.Product;
 import com.storecontrol.backend.models.stands.products.ProductCombo;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.repositories.operations.PurchaseRepository;
 import com.storecontrol.backend.repositories.operations.RechargeRepository;
 import com.storecontrol.backend.repositories.operations.TradeRepository;

@@ -4,7 +4,7 @@ import com.storecontrol.backend.config.language.MessageResolver;
 import com.storecontrol.backend.infra.exceptions.InvalidDatabaseQueryException;
 import com.storecontrol.backend.models.operations.transactions.Transaction;
 import com.storecontrol.backend.models.operations.transactions.request.RequestCreateTransaction;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.repositories.operations.TransactionRepository;
 import com.storecontrol.backend.services.operations.validation.TransactionValidation;
 import com.storecontrol.backend.services.registers.RegisterService;

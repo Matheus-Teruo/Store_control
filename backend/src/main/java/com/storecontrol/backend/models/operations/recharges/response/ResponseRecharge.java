@@ -1,8 +1,8 @@
 package com.storecontrol.backend.models.operations.recharges.response;
 
 import com.storecontrol.backend.models.customers.response.ResponseSummaryCustomer;
-import com.storecontrol.backend.models.volunteers.response.ResponseSummaryVoluntary;
 import com.storecontrol.backend.models.operations.recharges.Recharge;
+import com.storecontrol.backend.models.users.response.ResponseSummaryVoluntary;
 import com.storecontrol.backend.models.enumerate.PaymentType;
 
 import java.math.BigDecimal;

@@ -3,8 +3,8 @@ package com.storecontrol.backend.models.operations.trades.response;
 import com.storecontrol.backend.models.enumerate.PaymentType;
 import com.storecontrol.backend.models.operations.purchases.response.ResponseItem;
 import com.storecontrol.backend.models.operations.trades.TradeView;
-import com.storecontrol.backend.models.volunteers.Voluntary;
-import com.storecontrol.backend.models.volunteers.response.ResponseSummaryVoluntary;
+import com.storecontrol.backend.models.users.Voluntary;
+import com.storecontrol.backend.models.users.response.ResponseSummaryVoluntary;
 
 import java.math.BigDecimal;
 import java.util.List;

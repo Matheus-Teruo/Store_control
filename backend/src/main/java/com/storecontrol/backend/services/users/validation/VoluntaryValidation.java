@@ -1,0 +1,196 @@
+package com.storecontrol.backend.services.users.validation;
+
+import com.storecontrol.backend.config.language.MessageResolver;
+import com.storecontrol.backend.infra.exceptions.InvalidDatabaseInsertionException;
+import com.storecontrol.backend.infra.exceptions.InvalidDatabaseQueryException;
+import com.storecontrol.backend.models.enumerate.VoluntaryRole;
+import com.storecontrol.backend.models.stands.Stand;
+import com.storecontrol.backend.models.users.Voluntary;
+import com.storecontrol.backend.models.users.request.UpdateVoluntaryFunctionRequest;
+import com.storecontrol.backend.repositories.stands.AssociationRepository;
+import com.storecontrol.backend.repositories.users.FunctionRepository;
+import com.storecontrol.backend.repositories.users.VoluntaryRepository;
+
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.stereotype.Component;
+
+import java.util.Map;
+import java.util.UUID;
+
+@Component
+@RequiredArgsConstructor
+public class VoluntaryValidation {
+
+  private final VoluntaryRepository repository;
+  private final FunctionRepository functionRepository;
+  private final AssociationRepository associationRepository;
+
+  public void checkVoluntaryPermission(UUID requestUuid, Voluntary voluntary){
+    if (!requestUuid.equals(voluntary.getUuid())) {
+      var role = voluntary.getVoluntaryRole();
+      if (role.equals(VoluntaryRole.ROLE_VOLUNTARY)) {
+        throw new InvalidDatabaseQueryException(
+            MessageResolver.getInstance().getMessage("validation.voluntary.checkAuthentication.voluntaryMatch.error"),
+            MessageResolver.getInstance().getMessage("validation.voluntary.checkAuthentication.voluntaryMatch.message"),
+            requestUuid.toString()
+        );
+      }
+    }
+  }
+
+  public void checkVoluntaryAuthentication(UUID requestUuid, Voluntary voluntary){
+    if (!requestUuid.equals(voluntary.getUuid())) {
+      var role = voluntary.getVoluntaryRole();
+      if (!role.equals(VoluntaryRole.ROLE_ADMIN)) {
+        throw new InvalidDatabaseQueryException(
+            MessageResolver.getInstance().getMessage("validation.voluntary.checkAuthentication.voluntaryMatch.error"),
+            MessageResolver.getInstance().getMessage("validation.voluntary.checkAuthentication.voluntaryMatch.message"),
+            requestUuid.toString()
+        );
+      }
+    }
+  }
+
+  public void checkNameDuplication(String username, String fullname) {
+    if (username != null && repository.existsByUserUsername(username)) {
+      throw new InvalidDatabaseInsertionException(
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.error"),
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.message"),
+          Map.of(
+              MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.field"),
+              username
+          )
+      );
+    }
+    if (fullname != null && repository.existsByFullname(fullname)) {
+      throw new InvalidDatabaseInsertionException(
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.nameDuplication.error"),
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.nameDuplication.message"),
+          Map.of(
+              MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.nameDuplication.field"),
+              fullname
+          )
+      );
+    }
+  }
+
+  public void checkRootFullname(UUID uuid, String fullname) {
+    if (fullname != null && repository.existsByUuidAndFullname(uuid, "Root User")) {
+      throw new InvalidDatabaseInsertionException(
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.RootCantChange.error"),
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.RootCantChange.message"),
+          Map.of(
+              MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.RootCantChange.field"),
+              fullname
+          )
+      );
+    }
+  }
+
+  public void checkAssociationKey(String key) {
+    if (key != null && !associationRepository.existsByAssociationKey(key)) {
+      throw new InvalidDatabaseInsertionException(
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkAssociationKey.invalidKey.error"),
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkAssociationKey.invalidKey.message"),
+          Map.of(
+              MessageResolver.getInstance().getMessage("validation.voluntary.checkAssociationKey.invalidKey.field"),
+              key
+          )
+      );
+    }
+  }
+
+  public void checkManagerBelongsSelectedStand(UpdateVoluntaryFunctionRequest request, Voluntary manager) {
+    var voluntary = repository.findByUuidValidTrue(request.uuid()).orElseThrow(() -> new InvalidDatabaseQueryException(
+        MessageResolver.getInstance().getMessage("service.exception.voluntary.get.validation.error"),
+        MessageResolver.getInstance().getMessage("service.exception.voluntary.get.validation.message"),
+        request.uuid().toString()));
+    if (manager.getVoluntaryRole().isNotAdmin()){
+      if (request.functionUuid() != null && !manager.getFunction().getUuid().equals(request.functionUuid())) {
+        // Stand validation
+        if (manager.getFunction() instanceof Stand) {
+          throw new InvalidDatabaseInsertionException(
+              MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidStand.error"),
+              MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidStand.message"),
+              Map.of(
+                  MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidStand.field"),
+                  request.functionUuid().toString()
+              )
+          );
+        }
+        // Register validation
+        else {
+          var function = functionRepository.findByUuidValidTrue(request.functionUuid())
+            .orElseThrow(() -> new InvalidDatabaseQueryException(
+                MessageResolver.getInstance().getMessage("service.exception.function.get.validation.error"),
+                MessageResolver.getInstance().getMessage("service.exception.function.get.validation.message"),
+                request.functionUuid().toString())
+            );
+          if (function instanceof Stand) {
+            throw new InvalidDatabaseInsertionException(
+                MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidRegister.error"),
+                MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidRegister.message"),
+                Map.of(
+                    MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidRegister.field"),
+                    request.functionUuid().toString()
+                )
+            );
+          }
+        }
+      }
+      else if (request.functionUuid() == null && !voluntary.getFunction().getUuid().equals(manager.getUuid())) {
+        // Stand validation
+        if (voluntary.getFunction() instanceof Stand) {
+          throw new InvalidDatabaseInsertionException(
+              MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidStand.error"),
+              MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidStand.message"),
+              Map.of(
+                  MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidStand.field"),
+                  "null"
+              )
+          );
+        }
+        // Register validation
+        else {
+          if (manager.getFunction() instanceof Stand) {
+            throw new InvalidDatabaseInsertionException(
+                MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidRegister.error"),
+                MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidRegister.message"),
+                Map.of(
+                    MessageResolver.getInstance().getMessage("validation.voluntary.checkManageFunction.invalidRegister.field"),
+                    "null"
+                )
+            );
+          }
+        }
+      }
+    }
+  }
+
+  public void checkRootCantChangeRole(Voluntary voluntary) {
+    if (voluntary.getAssociationUuid() == null) {
+      throw new InvalidDatabaseInsertionException(
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkRootRole.invalidChangeRole.error"),
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkRootRole.invalidChangeRole.message"),
+          Map.of(
+              MessageResolver.getInstance().getMessage("validation.voluntary.checkRootRole.invalidChangeRole.field"),
+              voluntary.getUuid().toString()
+          )
+      );
+    }
+  }
+
+  public void checkRootCantBeDeleted(Voluntary voluntary) {
+    if (voluntary.getAssociationUuid() == null) {
+      throw new InvalidDatabaseInsertionException(
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkRoot.invalidDelete.error"),
+          MessageResolver.getInstance().getMessage("validation.voluntary.checkRoot.invalidDelete.message"),
+          Map.of(
+              MessageResolver.getInstance().getMessage("validation.voluntary.checkRoot.invalidDelete.field"),
+              voluntary.getUuid().toString()
+          )
+      );
+    }
+  }
+}

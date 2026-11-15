@@ -3,8 +3,8 @@ package com.storecontrol.backend.services.operations.validation;
 import com.storecontrol.backend.config.language.MessageResolver;
 import com.storecontrol.backend.infra.exceptions.InvalidOperationException;
 import com.storecontrol.backend.models.operations.recharges.Recharge;
-import com.storecontrol.backend.models.volunteers.Function;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Function;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.repositories.operations.RechargeRepository;
 import lombok.RequiredArgsConstructor;
 

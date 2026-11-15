@@ -1,8 +1,8 @@
 package com.storecontrol.backend.models.operations.purchases.response;
 
 import com.storecontrol.backend.models.customers.response.ResponseSummaryCustomer;
-import com.storecontrol.backend.models.volunteers.response.ResponseSummaryVoluntary;
 import com.storecontrol.backend.models.operations.purchases.Purchase;
+import com.storecontrol.backend.models.users.response.ResponseSummaryVoluntary;
 
 import java.util.List;
 import java.util.UUID;

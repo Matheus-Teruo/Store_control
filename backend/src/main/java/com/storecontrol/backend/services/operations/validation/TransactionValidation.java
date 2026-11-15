@@ -5,7 +5,7 @@ import com.storecontrol.backend.infra.exceptions.InvalidOperationException;
 import com.storecontrol.backend.models.enumerate.TransactionType;
 import com.storecontrol.backend.models.operations.transactions.Transaction;
 import com.storecontrol.backend.models.registers.Register;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.repositories.operations.TransactionRepository;
 import lombok.RequiredArgsConstructor;
 

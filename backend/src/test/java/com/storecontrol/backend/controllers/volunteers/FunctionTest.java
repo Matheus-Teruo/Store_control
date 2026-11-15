@@ -1,9 +1,10 @@
 package com.storecontrol.backend.controllers.volunteers;
 
 import com.storecontrol.backend.BaseTest;
-import com.storecontrol.backend.models.volunteers.Function;
-import com.storecontrol.backend.models.volunteers.response.ResponseSummaryFunction;
-import com.storecontrol.backend.services.volunteers.FunctionService;
+import com.storecontrol.backend.models.users.Function;
+import com.storecontrol.backend.models.users.response.ResponseSummaryFunction;
+import com.storecontrol.backend.services.users.FunctionService;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;

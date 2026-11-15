@@ -1,7 +1,7 @@
 package com.storecontrol.backend.config.security;
 
-import com.storecontrol.backend.models.volunteers.Voluntary;
-import com.storecontrol.backend.repositories.volunteers.VoluntaryRepository;
+import com.storecontrol.backend.models.users.User;
+import com.storecontrol.backend.repositories.users.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
@@ -22,7 +22,7 @@ import java.util.Optional;
 public class SecurityFilter extends OncePerRequestFilter {
 
   private final TokenServiceConfig service;
-  private final VoluntaryRepository repository;
+  private final UserRepository repository;
 
   @Override
   protected void doFilterInternal(
@@ -34,7 +34,7 @@ public class SecurityFilter extends OncePerRequestFilter {
     var tokenJWT = recoverToken(request);
 
     if (tokenJWT != null) {
-      Optional<Voluntary> user = Optional.ofNullable(
+      Optional<User> user = Optional.ofNullable(
           service.recoverVoluntaryUuid(tokenJWT)
       ).flatMap(repository::findById);
 

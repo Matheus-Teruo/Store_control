@@ -4,7 +4,8 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.User;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
@@ -22,13 +23,13 @@ public class TokenServiceConfig {
 
   private final TokenProperties props;
 
-  public String generateToken(Voluntary voluntary) {
+  public String generateToken(User user) {
     try {
       Algorithm algorithm = Algorithm.HMAC256(props.token().secret());
       return JWT.create()
           .withIssuer(props.issuer())
-          .withSubject(voluntary.getUser().getUsername())
-          .withClaim("id", voluntary.getUuid().toString())
+          .withSubject(user.getUsername())
+          .withClaim("id", user.getId().toString())
           .withExpiresAt(dataExpired())
           .sign(algorithm);
     } catch (JWTCreationException exception){

@@ -7,7 +7,7 @@ import com.storecontrol.backend.models.stands.products.ProductCombo;
 import com.storecontrol.backend.models.stands.products.Tag;
 import com.storecontrol.backend.models.stands.products.request.RequestCreateProduct;
 import com.storecontrol.backend.models.stands.products.request.RequestUpdateProduct;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.repositories.stands.ProductRepository;
 import com.storecontrol.backend.services.stands.validation.ProductValidation;
 import jakarta.persistence.EntityNotFoundException;

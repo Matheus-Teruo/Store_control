@@ -2,12 +2,13 @@ package com.storecontrol.backend.controllers.volunteers;
 
 import com.storecontrol.backend.BaseTest;
 import com.storecontrol.backend.config.security.TokenServiceConfig;
-import com.storecontrol.backend.models.volunteers.Voluntary;
-import com.storecontrol.backend.models.volunteers.request.RequestLoginVoluntary;
-import com.storecontrol.backend.models.volunteers.request.RequestSignupVoluntary;
-import com.storecontrol.backend.models.volunteers.response.ResponseUser;
-import com.storecontrol.backend.models.volunteers.response.ResponseVoluntary;
-import com.storecontrol.backend.services.volunteers.VoluntaryService;
+import com.storecontrol.backend.models.users.User;
+import com.storecontrol.backend.models.users.request.LoginUserRequest;
+import com.storecontrol.backend.models.users.request.SignupUserRequest;
+import com.storecontrol.backend.models.users.response.ResponseUser;
+import com.storecontrol.backend.services.users.UserService;
+import com.storecontrol.backend.services.users.VoluntaryService;
+
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.mock.mockito.MockBean;
@@ -30,7 +31,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class AuthTest extends BaseTest {
 
   @MockBean
-  private VoluntaryService service;
+  private VoluntaryService voluntaryService;
+
+  @MockBean
+  private UserService service;
 
   @MockBean
   private AuthenticationManager manager;
@@ -41,33 +45,33 @@ class AuthTest extends BaseTest {
   @Test
   void testSignUpSuccess() throws Exception {
     // Given
-    Voluntary mockVoluntary = createVoluntaryEntity(UUID.randomUUID());
-    RequestSignupVoluntary requestVoluntary = createRequestSignupVoluntary(mockVoluntary);
-    ResponseVoluntary expectedResponse = new ResponseVoluntary(mockVoluntary);
-    var authenticationToken = new UsernamePasswordAuthenticationToken(requestVoluntary.username(), requestVoluntary.password());
+    User mockUser = createUserEntity(UUID.randomUUID());
+    SignupUserRequest requestUser = createRequestSignupVoluntary(mockUser);
+    ResponseUser expectedResponse = new ResponseUser(mockUser);
+    var authenticationToken = new UsernamePasswordAuthenticationToken(requestUser.username(), requestUser.password());
 
-    when(service.createVoluntary(requestVoluntary)).thenReturn(mockVoluntary);
+    when(service.createUser(requestUser)).thenReturn(mockUser);
 
     var mockAuthentication = mock(Authentication.class);
-    when(mockAuthentication.getPrincipal()).thenReturn(mockVoluntary);
+    when(mockAuthentication.getPrincipal()).thenReturn(mockUser);
     when(manager.authenticate(authenticationToken)).thenReturn(mockAuthentication);
 
     String mockTokenJWT = "mocked-jwt-token";
-    when(tokenService.generateToken(mockVoluntary)).thenReturn(mockTokenJWT);
+    when(tokenService.generateToken(mockUser)).thenReturn(mockTokenJWT);
 
     // When & Then
     mockMvc.perform(post("/user/signup")
             .contentType(MediaType.APPLICATION_JSON)
-            .content(toJson(requestVoluntary)))
+            .content(toJson(requestUser)))
         .andExpect(status().isCreated())
         .andExpect(header().string("Location",
-            containsString("/user/signup/" + mockVoluntary.getUuid().toString())))
+            containsString("/user/signup/" + mockUser.getId().toString())))
         .andExpect(content().json(toJson(expectedResponse)));
 
     // Verify interactions
-    verify(service, times(1)).createVoluntary(requestVoluntary);
+    verify(service, times(1)).createUser(requestUser);
     verify(manager, times(1)).authenticate(authenticationToken);
-    verify(tokenService, times(1)).generateToken(mockVoluntary);
+    verify(tokenService, times(1)).generateToken(mockUser);
     verifyNoMoreInteractions(service);
     verifyNoMoreInteractions(manager);
     verifyNoMoreInteractions(tokenService);
@@ -76,17 +80,17 @@ class AuthTest extends BaseTest {
   @Test
   void testLoginSuccess() throws Exception {
     // Given
-    Voluntary mockVoluntary = createVoluntaryEntity(UUID.randomUUID());
-    RequestLoginVoluntary requestVoluntary = createRequestLoginVoluntary(mockVoluntary);
+    User mockUser = createUserEntity(UUID.randomUUID());
+    LoginUserRequest requestVoluntary = createRequestLoginVoluntary(mockUser);
     var authenticationToken = new UsernamePasswordAuthenticationToken(requestVoluntary.username(), requestVoluntary.password());
-    ResponseUser expectedResponse = new ResponseUser(mockVoluntary);
+    ResponseUser expectedResponse = new ResponseUser(mockUser);
 
     var mockAuthentication = mock(Authentication.class);
-    when(mockAuthentication.getPrincipal()).thenReturn(mockVoluntary);
+    when(mockAuthentication.getPrincipal()).thenReturn(mockUser);
     when(manager.authenticate(authenticationToken)).thenReturn(mockAuthentication);
 
     String mockTokenJWT = "mocked-jwt-token";
-    when(tokenService.generateToken(mockVoluntary)).thenReturn(mockTokenJWT);
+    when(tokenService.generateToken(mockUser)).thenReturn(mockTokenJWT);
 
     // When & Then
     mockMvc.perform(post("/user/login")
@@ -97,7 +101,7 @@ class AuthTest extends BaseTest {
 
     // Verify interactions
     verify(manager, times(1)).authenticate(authenticationToken);
-    verify(tokenService, times(1)).generateToken(mockVoluntary);
+    verify(tokenService, times(1)).generateToken(mockUser);
     verifyNoMoreInteractions(manager);
     verifyNoMoreInteractions(tokenService);
   }
@@ -107,12 +111,12 @@ class AuthTest extends BaseTest {
     // Given
     UUID mockUserUuid = UUID.randomUUID();
 
-    Voluntary mockVoluntary = createVoluntaryEntity(mockUserUuid);
-    ResponseUser expectedResponse = new ResponseUser(mockVoluntary);
+    User mockUser = createUserEntity(mockUserUuid);
+    ResponseUser expectedResponse = new ResponseUser(mockUser);
     Authentication authentication = new UsernamePasswordAuthenticationToken(
-        mockVoluntary,
+        mockUser,
         null,
-        mockVoluntary.getAuthorities()
+        mockUser.getAuthorities()
     );
 
     SecurityContext securityContext = SecurityContextHolder.createEmptyContext();

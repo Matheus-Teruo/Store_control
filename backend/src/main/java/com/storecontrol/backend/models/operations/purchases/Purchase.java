@@ -1,7 +1,8 @@
 package com.storecontrol.backend.models.operations.purchases;
 
 import com.storecontrol.backend.models.customers.Customer;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

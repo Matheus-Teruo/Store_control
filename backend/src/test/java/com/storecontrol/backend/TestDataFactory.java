@@ -6,6 +6,7 @@ import com.storecontrol.backend.models.customers.request.RequestCard;
 import com.storecontrol.backend.models.customers.request.RequestCustomerFinalization;
 import com.storecontrol.backend.models.enumerate.PaymentType;
 import com.storecontrol.backend.models.enumerate.TransactionType;
+import com.storecontrol.backend.models.enumerate.UserRole;
 import com.storecontrol.backend.models.enumerate.VoluntaryRole;
 import com.storecontrol.backend.models.operations.finalization.Donation;
 import com.storecontrol.backend.models.operations.finalization.Refund;
@@ -35,10 +36,10 @@ import com.storecontrol.backend.models.stands.request.RequestCreateAssociation;
 import com.storecontrol.backend.models.stands.request.RequestCreateStand;
 import com.storecontrol.backend.models.stands.request.RequestUpdateAssociation;
 import com.storecontrol.backend.models.stands.request.RequestUpdateStand;
-import com.storecontrol.backend.models.volunteers.Function;
-import com.storecontrol.backend.models.volunteers.User;
-import com.storecontrol.backend.models.volunteers.Voluntary;
-import com.storecontrol.backend.models.volunteers.request.*;
+import com.storecontrol.backend.models.users.Function;
+import com.storecontrol.backend.models.users.User;
+import com.storecontrol.backend.models.users.Voluntary;
+import com.storecontrol.backend.models.users.request.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -450,11 +451,21 @@ public class TestDataFactory {
     };
   }
 
+  public static User createUserEntity(UUID uuid) {
+    return new User(
+        uuid,
+        nameOnlyLettersAndNumbers(),
+        nameOnlyLettersAndNumbers(),
+        nameOnlyLettersAndSpace(),
+        UserRole.ROLE_USER,
+        true
+    );
+  }
+
   public static Voluntary createVoluntaryEntity(UUID uuid) {
     return new Voluntary(
         uuid,
-        new User(nameOnlyLettersAndNumbers(), nameOnlyLettersAndNumbers()),
-        nameOnlyLettersAndSpace(),
+        new User(nameOnlyLettersAndNumbers(), nameOnlyLettersAndNumbers(), nameOnlyLettersAndSpace()),
         null,
         UUID.randomUUID(),
         null,
@@ -466,24 +477,24 @@ public class TestDataFactory {
     );
   }
 
-  public static RequestSignupVoluntary createRequestSignupVoluntary(Voluntary voluntary) {
-    return new RequestSignupVoluntary(
-        voluntary.getUser().getUsername(),
-        voluntary.getUser().getPassword(),
-        voluntary.getFullname(),
+  public static SignupUserRequest createRequestSignupVoluntary(User user) {
+    return new SignupUserRequest(
+        user.getUsername(),
+        user.getPassword(),
+        user.getFullname(),
         nameOnlyLettersAndNumbers()
     );
   }
 
-  public static RequestLoginVoluntary createRequestLoginVoluntary(Voluntary voluntary) {
-    return new RequestLoginVoluntary(
-        voluntary.getUser().getUsername(),
-        voluntary.getUser().getPassword()
+  public static LoginUserRequest createRequestLoginVoluntary(User user) {
+    return new LoginUserRequest(
+        user.getUsername(),
+        user.getPassword()
     );
   }
 
-  public static RequestUpdateVoluntary createRequestUpdateVoluntary(UUID uuid) {
-    return new RequestUpdateVoluntary(
+  public static UpdateUserRequest createRequestUpdateVoluntary(UUID uuid) {
+    return new UpdateUserRequest(
         uuid,
         nameOnlyLettersAndNumbers(),
         nameOnlyLettersAndNumbers(),
@@ -491,15 +502,15 @@ public class TestDataFactory {
     );
   }
 
-  public static RequestUpdateVoluntaryFunction createRequestUpdateVoluntaryFunction(UUID uuid, UUID functionUuid) {
-    return new RequestUpdateVoluntaryFunction(
+  public static UpdateVoluntaryFunctionRequest createRequestUpdateVoluntaryFunction(UUID uuid, UUID functionUuid) {
+    return new UpdateVoluntaryFunctionRequest(
         uuid,
         functionUuid
     );
   }
 
-  public static RequestVoluntaryRole createRequestUpdateVoluntaryRole(UUID uuid, String voluntaryRole) {
-    return new RequestVoluntaryRole(
+  public static VoluntaryRoleRequest createRequestUpdateVoluntaryRole(UUID uuid, String voluntaryRole) {
+    return new VoluntaryRoleRequest(
         uuid,
         voluntaryRole
     );

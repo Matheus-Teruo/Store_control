@@ -7,8 +7,9 @@ import com.storecontrol.backend.models.customers.Customer;
 import com.storecontrol.backend.models.enumerate.PaymentType;
 import com.storecontrol.backend.models.operations.recharges.Recharge;
 import com.storecontrol.backend.models.registers.Register;
-import com.storecontrol.backend.models.volunteers.Function;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Function;
+import com.storecontrol.backend.models.users.Voluntary;
+
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;

@@ -12,9 +12,10 @@ import com.storecontrol.backend.models.operations.trades.TradeView;
 import com.storecontrol.backend.models.operations.trades.request.RequestCreateTrade;
 import com.storecontrol.backend.models.operations.trades.response.ResponseSummaryTrade;
 import com.storecontrol.backend.models.operations.trades.response.ResponseTrade;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.services.operations.TradeService;
-import com.storecontrol.backend.services.volunteers.VoluntaryService;
+import com.storecontrol.backend.services.users.VoluntaryService;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.data.domain.Page;

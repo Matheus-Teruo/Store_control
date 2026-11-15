@@ -2,7 +2,7 @@ package com.storecontrol.backend.models.operations.transactions;
 
 import com.storecontrol.backend.models.operations.transactions.request.RequestCreateTransaction;
 import com.storecontrol.backend.models.registers.Register;
-import com.storecontrol.backend.models.volunteers.Voluntary;
+import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.models.enumerate.TransactionType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

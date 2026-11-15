@@ -1,12 +1,13 @@
 package com.storecontrol.backend.infra.auth;
 
-import com.storecontrol.backend.repositories.volunteers.VoluntaryRepository;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import com.storecontrol.backend.repositories.users.VoluntaryRepository;
 
 @Service
 @RequiredArgsConstructor
