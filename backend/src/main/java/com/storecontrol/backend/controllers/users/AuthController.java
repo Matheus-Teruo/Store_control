@@ -2,10 +2,8 @@ package com.storecontrol.backend.controllers.users;
 
 import com.storecontrol.backend.config.security.TokenServiceConfig;
 import com.storecontrol.backend.models.users.User;
-import com.storecontrol.backend.models.users.request.ForgotPasswordRequest;
 import com.storecontrol.backend.models.users.request.LoginUserRequest;
 import com.storecontrol.backend.models.users.request.SignupUserRequest;
-import com.storecontrol.backend.models.users.request.UpdateUserRequest;
 import com.storecontrol.backend.models.users.response.ResponseUser;
 import com.storecontrol.backend.services.users.UserService;
 
