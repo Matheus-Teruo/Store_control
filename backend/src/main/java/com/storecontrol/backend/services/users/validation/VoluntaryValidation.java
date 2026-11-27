@@ -52,41 +52,41 @@ public class VoluntaryValidation {
     }
   }
 
-  public void checkNameDuplication(String username, String fullname) {
-    if (username != null && repository.existsByUserUsername(username)) {
-      throw new InvalidDatabaseInsertionException(
-          MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.error"),
-          MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.message"),
-          Map.of(
-              MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.field"),
-              username
-          )
-      );
-    }
-    if (fullname != null && repository.existsByFullname(fullname)) {
-      throw new InvalidDatabaseInsertionException(
-          MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.nameDuplication.error"),
-          MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.nameDuplication.message"),
-          Map.of(
-              MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.nameDuplication.field"),
-              fullname
-          )
-      );
-    }
-  }
+  // public void checkNameDuplication(String username, String fullname) {
+  //   if (username != null && repository.existsByUserUsername(username)) {
+  //     throw new InvalidDatabaseInsertionException(
+  //         MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.error"),
+  //         MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.message"),
+  //         Map.of(
+  //             MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.field"),
+  //             username
+  //         )
+  //     );
+  //   }
+  //   if (fullname != null && repository.existsByFullname(fullname)) {
+  //     throw new InvalidDatabaseInsertionException(
+  //         MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.nameDuplication.error"),
+  //         MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.nameDuplication.message"),
+  //         Map.of(
+  //             MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.nameDuplication.field"),
+  //             fullname
+  //         )
+  //     );
+  //   }
+  // }
 
-  public void checkRootFullname(UUID uuid, String fullname) {
-    if (fullname != null && repository.existsByUuidAndFullname(uuid, "Root User")) {
-      throw new InvalidDatabaseInsertionException(
-          MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.RootCantChange.error"),
-          MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.RootCantChange.message"),
-          Map.of(
-              MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.RootCantChange.field"),
-              fullname
-          )
-      );
-    }
-  }
+  // public void checkRootFullname(UUID uuid, String fullname) {
+  //   if (fullname != null && repository.existsByUuidAndFullname(uuid, "Root User")) {
+  //     throw new InvalidDatabaseInsertionException(
+  //         MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.RootCantChange.error"),
+  //         MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.RootCantChange.message"),
+  //         Map.of(
+  //             MessageResolver.getInstance().getMessage("validation.voluntary.checkFullname.RootCantChange.field"),
+  //             fullname
+  //         )
+  //     );
+  //   }
+  // }
 
   public void checkAssociationKey(String key) {
     if (key != null && !associationRepository.existsByAssociationKey(key)) {

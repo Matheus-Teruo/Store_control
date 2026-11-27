@@ -2,10 +2,8 @@ package com.storecontrol.backend.config.setup;
 
 import com.storecontrol.backend.models.customers.Card;
 import com.storecontrol.backend.models.users.User;
-import com.storecontrol.backend.models.users.Voluntary;
 import com.storecontrol.backend.repositories.customers.CardRepository;
-import com.storecontrol.backend.repositories.users.VoluntaryRepository;
-
+import com.storecontrol.backend.repositories.users.UserRepository;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.boot.CommandLineRunner;
@@ -23,12 +21,11 @@ public class DataInitializer {
   private final DataInitializerProperties props;
 
   @Bean
-  public CommandLineRunner createAdminUser(VoluntaryRepository repository, CardRepository cardRepository, PasswordEncoder passwordEncoder) {
+  public CommandLineRunner createAdminUser(UserRepository repository, CardRepository cardRepository, PasswordEncoder passwordEncoder) {
     return args -> {
       if (!repository.existsByFullname(rootFullname)) {
         var rootUser = new User(props.root().username(), passwordEncoder.encode(props.root().password()), rootFullname);
-        var admin = new Voluntary(rootUser);
-        repository.save(admin);
+        repository.save(rootUser);
         System.out.println("Usuário root criado com sucesso!");
       }
       if (!cardRepository.existsById(props.cardId())) {

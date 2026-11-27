@@ -8,7 +8,7 @@ import com.storecontrol.backend.infra.exceptions.InvalidDatabaseInsertionExcepti
 import com.storecontrol.backend.infra.exceptions.InvalidDatabaseQueryException;
 import com.storecontrol.backend.models.enumerate.UserRole;
 import com.storecontrol.backend.models.users.User;
-import com.storecontrol.backend.repositories.users.VoluntaryRepository;
+import com.storecontrol.backend.repositories.users.UserRepository;
 
 import java.util.Map;
 import java.util.UUID;
@@ -17,7 +17,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class UserValidation {
 
-  private final VoluntaryRepository repository;
+  private final UserRepository repository;
 
   public void checkUserPermission(UUID requestUuid, User user){
     if (!requestUuid.equals(user.getId())) {

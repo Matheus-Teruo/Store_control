@@ -1,10 +1,16 @@
 package com.storecontrol.backend.models.stands.request;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+import java.util.UUID;
+
 public record RequestCreateAssociation(
+    @NotNull(message = "{request.validation.createAssociation.eventUuid.notNull}")
+    UUID eventUuid,
+
     @NotBlank(message = "{request.validation.createAssociation.associationName.notBlank}")
     @Size(min = 3, message = "{request.validation.createAssociation.associationName.size}")
     @Pattern(regexp = "^[\\p{L} ]*$", message = "{request.validation.createAssociation.associationName.pattern}")

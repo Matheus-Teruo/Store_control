@@ -31,6 +31,9 @@ public class Voluntary {
   @ManyToOne @JoinColumn(name = "function_uuid")
   private Function function;
 
+  @Column(name = "event_uuid", nullable = false)
+  private UUID eventUuid;
+
   @Column(name = "related_association_uuid", updatable = false)
   private UUID associationUuid;
 
@@ -51,7 +54,7 @@ public class Voluntary {
   private VoluntaryRole voluntaryRole;
 
   @Column(nullable = false)
-  private boolean valid;
+  private Boolean valid;
 
 
   public Voluntary(User user, UUID associationUuid) {

@@ -1,4 +1,4 @@
-package com.storecontrol.backend.config.security;
+package com.storecontrol.backend.config.security.service;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

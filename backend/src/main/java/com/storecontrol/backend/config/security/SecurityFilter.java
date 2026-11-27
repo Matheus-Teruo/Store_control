@@ -1,5 +1,6 @@
 package com.storecontrol.backend.config.security;
 
+import com.storecontrol.backend.config.security.service.TokenServiceConfig;
 import com.storecontrol.backend.models.users.User;
 import com.storecontrol.backend.repositories.users.UserRepository;
 import jakarta.servlet.FilterChain;

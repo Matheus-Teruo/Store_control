@@ -7,13 +7,13 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import com.storecontrol.backend.repositories.users.VoluntaryRepository;
+import com.storecontrol.backend.repositories.users.UserRepository;
 
 @Service
 @RequiredArgsConstructor
 public class AuthenticationService implements UserDetailsService {
 
-  private final VoluntaryRepository repository;
+  private final UserRepository repository;
 
   @Override
   public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {

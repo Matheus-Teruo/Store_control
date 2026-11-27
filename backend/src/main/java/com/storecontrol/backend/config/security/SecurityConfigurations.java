@@ -16,6 +16,14 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import com.storecontrol.backend.config.security.Event.EventContextFilter;
+import com.storecontrol.backend.config.security.Event.EventManagementAuthorizationManager;
+import com.storecontrol.backend.config.security.Event.EventVolunteerAuthorizationManager;
+import com.storecontrol.backend.config.security.handler.CustomAccessDeniedHandler;
+import com.storecontrol.backend.config.security.handler.CustomAuthenticationEntryPoint;
+import com.storecontrol.backend.config.security.permission.EndpointRule;
+import com.storecontrol.backend.config.security.permission.SecurityRules;
+
 import lombok.RequiredArgsConstructor;
 
 @Configuration
@@ -25,6 +33,9 @@ import lombok.RequiredArgsConstructor;
 public class SecurityConfigurations {
 
   private final SecurityFilter securityFilter;
+  private final EventContextFilter eventContextFilter;
+  private final EventVolunteerAuthorizationManager eventVolunteerAuthManager;
+  private final EventManagementAuthorizationManager eventManagementAuthManager;
   private final CustomAuthenticationEntryPoint authenticationEntryPoint;
   private final CustomAccessDeniedHandler accessDeniedHandler;
 
@@ -40,45 +51,27 @@ public class SecurityConfigurations {
         .authorizeHttpRequests(req -> {
           
           req.requestMatchers("/error").permitAll();
-
-          req.requestMatchers(HttpMethod.GET,
-              AUTHORIZED_GET_ENDPOINTS_ALL).permitAll();
-          req.requestMatchers(HttpMethod.POST,
-              AUTHORIZED_POST_ENDPOINTS_ALL).permitAll();
           req.requestMatchers(HttpMethod.OPTIONS,
               "/**").permitAll();
 
-          req.requestMatchers(HttpMethod.GET,
-                  AUTHORIZED_GET_ENDPOINTS_LOGGED)
-              .hasAnyRole( "VOLUNTARY", "MANAGEMENT", "ADMIN");
-          req.requestMatchers(HttpMethod.POST,
-                  AUTHORIZED_POST_ENDPOINTS_LOGGED)
-              .hasAnyRole( "VOLUNTARY", "MANAGEMENT", "ADMIN");
-          req.requestMatchers(HttpMethod.PUT,
-                  AUTHORIZED_PUT_ENDPOINTS_LOGGED)
-              .hasAnyRole(  "VOLUNTARY", "MANAGEMENT", "ADMIN");
-          req.requestMatchers(HttpMethod.DELETE,
-                  AUTHORIZED_DELETE_ENDPOINTS_LOGGED)
-              .hasAnyRole( "VOLUNTARY", "MANAGEMENT", "ADMIN");
-
-
-          req.requestMatchers(HttpMethod.GET,
-                  AUTHORIZED_GET_ENDPOINTS_MANAGEMENT)
-              .hasAnyRole( "MANAGEMENT", "ADMIN");
-          req.requestMatchers(HttpMethod.POST,
-                  AUTHORIZED_POST_ENDPOINTS_MANAGEMENT)
-              .hasAnyRole( "MANAGEMENT", "ADMIN");
-          req.requestMatchers(HttpMethod.PUT,
-                  AUTHORIZED_PUT_ENDPOINTS_MANAGEMENT)
-              .hasAnyRole( "MANAGEMENT", "ADMIN");
-          req.requestMatchers(HttpMethod.DELETE,
-                  AUTHORIZED_DELETE_ENDPOINTS_MANAGEMENT)
-              .hasAnyRole( "MANAGEMENT", "ADMIN");
-
-          req.requestMatchers("/**").hasRole("ADMIN");
+          for (EndpointRule rule : SecurityRules.RULES) {
+                switch (rule.scope()) {
+                    case PUBLIC -> req.requestMatchers(rule.method(), rule.pattern()).permitAll();
+                    case AUTHENTICATED -> req.requestMatchers(rule.method(), rule.pattern()).authenticated();
+                    case EVENT_VOLUNTEER -> req.requestMatchers(rule.method(), rule.pattern())
+                            .access(eventVolunteerAuthManager);
+                    case EVENT_MANAGEMENT -> req.requestMatchers(rule.method(), rule.pattern())
+                            .access(eventManagementAuthManager);
+                    case GLOBAL_MANAGEMENT -> req.requestMatchers(rule.method(), rule.pattern())
+                            .hasAnyRole("MANAGEMENT", "ADMIN");
+                    case GLOBAL_ADMIN -> req.requestMatchers(rule.method(), rule.pattern())
+                            .hasRole("ADMIN");
+                }
+            }
 
         })
         .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
+        .addFilterAfter(eventContextFilter, SecurityFilter.class)
         .build();
   }
 
@@ -91,87 +84,4 @@ public class SecurityConfigurations {
   public PasswordEncoder passwordEncoder() {
     return new BCryptPasswordEncoder();
   }
-
-  private static final String[] AUTHORIZED_GET_ENDPOINTS_ALL = {
-      "/products",
-      "/products/list/{standUuid}",
-      "/products/{uuid}",
-      "/stands/list",
-      "/tags/list",
-      "/customers/card/{cardId}"
-  };
-
-  private static final String[] AUTHORIZED_POST_ENDPOINTS_ALL = {
-      "/auth/login",
-      "/auth/signup"
-  };
-
-  private static final String[] AUTHORIZED_GET_ENDPOINTS_LOGGED = {
-      "/auth/check",
-      "/purchases/last3",
-      "/purchases/{uuid}",
-      "/recharges/last3",
-      "/recharges/{uuid}",
-      "/trades/{uuid}",
-      "/volunteers/{uuid}"
-  };
-
-  private static final String[] AUTHORIZED_POST_ENDPOINTS_LOGGED = {
-      "/auth/logout",
-      "/customers/finalize",
-      "/purchases",
-      "/recharges",
-      "/trades"
-  };
-
-  private static final String[] AUTHORIZED_PUT_ENDPOINTS_LOGGED = {
-      "/purchases",
-      "/volunteers",
-      "/users"
-  };
-
-  private static final String[] AUTHORIZED_DELETE_ENDPOINTS_LOGGED = {
-      "/customers/finalize",
-      "/purchases",
-      "/recharges",
-      "/trades/{cardId}/{uuid}"
-  };
-
-  private static final String[] AUTHORIZED_GET_ENDPOINTS_MANAGEMENT = {
-      "/users/list",
-      "/volunteers",
-      "/volunteers/list",
-      "/associations/list",
-      "/functions",
-      "/purchases",
-      "/trades",
-      "/stands/list-all",
-      "/registers/{uuid}",
-      "/registers",
-      "/registers/list",
-      "/registers/list-all",
-      "/transactions/last3",
-      "/transactions/{uuid}",
-      "/statistics/registers/payment-type",
-      "/statistics/registers/recharges",
-      "/statistics/stands",
-      "/statistics/stands/products",
-      "/statistics/stands/purchases"
-  };
-
-  private static final String[] AUTHORIZED_POST_ENDPOINTS_MANAGEMENT = {
-      "/products",
-      "/products/upload-image/{uuid}",
-      "/transactions"
-  };
-
-  private static final String[] AUTHORIZED_PUT_ENDPOINTS_MANAGEMENT = {
-      "/volunteers/function",
-      "/products"
-  };
-
-  private static final String[] AUTHORIZED_DELETE_ENDPOINTS_MANAGEMENT = {
-      "/products",
-      "/transactions"
-  };
 }

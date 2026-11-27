@@ -44,6 +44,7 @@ public class Association {
 
 
     public Association(@Valid RequestCreateAssociation request) {
+        this.eventUuid = request.eventUuid();
         this.associationName = request.associationName();
         this.principalName = request.principalName();
         this.associationKey = request.associationKey();

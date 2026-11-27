@@ -1,6 +1,6 @@
 package com.storecontrol.backend.controllers.users;
 
-import com.storecontrol.backend.config.security.TokenServiceConfig;
+import com.storecontrol.backend.config.security.service.TokenServiceConfig;
 import com.storecontrol.backend.models.users.User;
 import com.storecontrol.backend.models.users.request.LoginUserRequest;
 import com.storecontrol.backend.models.users.request.SignupUserRequest;

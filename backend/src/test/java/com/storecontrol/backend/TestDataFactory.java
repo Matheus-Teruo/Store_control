@@ -313,6 +313,7 @@ public class TestDataFactory {
 
   public static RequestCreateAssociation createRequestCreateAssociation(Association association) {
     return new RequestCreateAssociation(
+        eventUuid,
         association.getAssociationName(),
         association.getPrincipalName(),
         association.getAssociationKey()
@@ -467,6 +468,7 @@ public class TestDataFactory {
         uuid,
         new User(nameOnlyLettersAndNumbers(), nameOnlyLettersAndNumbers(), nameOnlyLettersAndSpace()),
         null,
+        eventUuid,
         UUID.randomUUID(),
         null,
         null,
