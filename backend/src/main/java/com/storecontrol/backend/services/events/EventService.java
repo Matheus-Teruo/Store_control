@@ -6,14 +6,17 @@ import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.storecontrol.backend.config.language.MessageResolver;
 import com.storecontrol.backend.infra.exceptions.InvalidDatabaseQueryException;
 import com.storecontrol.backend.models.events.Event;
 import com.storecontrol.backend.models.events.request.CreateEventRequest;
 import com.storecontrol.backend.models.events.request.UpdateEventRequest;
+import com.storecontrol.backend.models.stands.products.Product;
 import com.storecontrol.backend.repositories.events.EventRepository;
 import com.storecontrol.backend.services.events.validation.EventValidation;
+import com.storecontrol.backend.services.stands.StorageService;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
@@ -24,6 +27,7 @@ import lombok.RequiredArgsConstructor;
 public class EventService {
   private final EventValidation validation;
   private final EventRepository repository;
+  private final StorageService storageService;
 
   @Transactional
   public Event createEvent(CreateEventRequest request) {
@@ -83,5 +87,21 @@ public class EventService {
     var event = safeTakeEventByUuid(uuid);
 
     event.delete();
+  }
+
+  @Transactional
+  public String uploadImage(MultipartFile file, UUID eventUuid) {
+    Event event = safeTakeEventByUuid(eventUuid);
+
+    String existingImage = event.getBannerImg();
+    if (existingImage != null) {
+        storageService.deleteFile(existingImage);
+    }
+
+    String key = storageService.uploadImageFile(file, eventUuid, "event-image");
+
+    event.setBannerImg(key);
+
+    return key;
   }
 }

@@ -11,8 +11,10 @@ public record EventResponse(
     UUID uuid,
     String eventName,
     String slug,
+    String bannerImg,
     String description,
     EventTypeEnum eventType,
+    String location,
     LocalDateTime startDate,
     LocalDateTime endDate,
     EventStatus status
@@ -22,8 +24,10 @@ public record EventResponse(
             event.getUuid(),
             event.getEventName(),
             event.getSlug(),
+            event.getBannerImg(),
             event.getDescription(),
             event.getEventType(),
+            event.getLocation(),
             event.getStartDate(),
             event.getEndDate(),
             event.getStatus()

@@ -26,6 +26,10 @@ public record UpdateEventRequest(
     String description,
 
     EventTypeEnum eventType,
+    
+    @Size(min = 3, message = "{request.validation.createEvent.slug.size}")
+    @Pattern(regexp = "^[\\p{L}\\p{N}\\s,-]*$", message = "{request.validation.createEvent.slug.pattern}")
+    String location,
 
     EventStatus status,
 

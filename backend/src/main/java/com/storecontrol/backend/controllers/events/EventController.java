@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,8 +21,10 @@ import com.storecontrol.backend.models.events.request.CreateEventRequest;
 import com.storecontrol.backend.models.events.request.UpdateEventRequest;
 import com.storecontrol.backend.models.events.response.EventResponse;
 import com.storecontrol.backend.models.events.response.EventSummaryResponse;
+import com.storecontrol.backend.models.stands.products.response.UploadResponse;
 import com.storecontrol.backend.services.events.EventService;
 
+import java.io.IOException;
 import java.net.URI;
 import java.util.List;
 import java.util.UUID;
@@ -80,5 +84,13 @@ public class EventController {
     service.deleteEvent(uuid);
 
     return ResponseEntity.noContent().build();
+  }
+
+  @PostMapping("/upload-image/{uuid}")
+  public ResponseEntity<UploadResponse> uploadImage(
+    @RequestParam("image") MultipartFile image,
+    @PathVariable UUID uuid
+  ) throws IOException {
+    return ResponseEntity.ok(new UploadResponse(service.uploadImage(image, uuid)));
   }
 }

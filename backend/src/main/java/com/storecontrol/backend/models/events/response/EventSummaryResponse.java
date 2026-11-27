@@ -10,6 +10,8 @@ public record EventSummaryResponse(
     UUID uuid,
     String eventName,
     String slug,
+    String bannerImg,
+    String location,
     LocalDateTime startDate,
     LocalDateTime endDate,
     EventStatus status
@@ -19,6 +21,8 @@ public record EventSummaryResponse(
             event.getUuid(),
             event.getEventName(),
             event.getSlug(),
+            event.getBannerImg(),
+            event.getLocation(),
             event.getStartDate(),
             event.getEndDate(),
             event.getStatus()

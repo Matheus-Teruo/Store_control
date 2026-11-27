@@ -10,6 +10,7 @@ import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -32,19 +33,25 @@ public class Event {
     @Column(name = "event_name", nullable = false, unique = true)
     private String eventName;
 
-    @Column(name = "slug", nullable = false, unique = true)
+    @Column(nullable = false, unique = true)
     private String slug;
 
-    @Column(name = "description", columnDefinition = "TEXT")
+    @Setter
+    @Column(name = "banner_img", columnDefinition = "TEXT")
+    private String bannerImg;
+
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @Column(name = "event_type", nullable = false, length = 100)
     private EventTypeEnum eventType;
 
-    @Column(name = "start_date", nullable = false)
+    private String location;
+
+    @Column(name = "start_date")
     private LocalDateTime startDate;
 
-    @Column(name = "end_date", nullable = false)
+    @Column(name = "end_date")
     private LocalDateTime endDate;
 
     @Enumerated(EnumType.STRING)
@@ -59,6 +66,7 @@ public class Event {
         this.slug = request.slug();
         this.description = request.description();
         this.eventType = request.eventType();
+        this.location = request.location();
         this.startDate = request.startDate();
         this.endDate = request.endDate();
         this.status = EventStatus.PLANNING;
@@ -77,6 +85,9 @@ public class Event {
         }
         if (request.eventType() != null) {
             this.eventType = request.eventType();
+        }
+        if (request.location() != null) {
+            this.slug = request.location();
         }
         if (request.startDate() != null) {
             this.startDate = request.startDate();

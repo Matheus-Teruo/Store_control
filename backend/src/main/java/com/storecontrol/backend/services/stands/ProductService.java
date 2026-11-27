@@ -136,18 +136,18 @@ public class ProductService {
   }
 
   @Transactional
-    public String uploadImage(MultipartFile file, UUID productUuid) {
-      Product product = safeTakeProductByUuid(productUuid);
+  public String uploadImage(MultipartFile file, UUID productUuid) {
+    Product product = safeTakeProductByUuid(productUuid);
 
-      String existingImage = product.getProductImgKey();
-      if (existingImage != null) {
-          storageService.deleteFile(existingImage);
-      }
-
-      String key = storageService.uploadImageFile(file, productUuid, "product-image");
-
-      product.setProductImgKey(key);
-
-      return key;
+    String existingImage = product.getProductImgKey();
+    if (existingImage != null) {
+        storageService.deleteFile(existingImage);
     }
+
+    String key = storageService.uploadImageFile(file, productUuid, "product-image");
+
+    product.setProductImgKey(key);
+
+    return key;
+  }
 }

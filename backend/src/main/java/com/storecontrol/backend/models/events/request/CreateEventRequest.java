@@ -25,6 +25,10 @@ public record CreateEventRequest(
     @NotNull
     EventTypeEnum eventType,
 
+    @Size(min = 3, message = "{request.validation.createEvent.slug.size}")
+    @Pattern(regexp = "^[\\p{L}\\p{N}\\s,-]*$", message = "{request.validation.createEvent.slug.pattern}")
+    String location,
+
     LocalDateTime startDate,
 
     LocalDateTime endDate
