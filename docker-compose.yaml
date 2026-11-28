@@ -6,8 +6,8 @@ services:
       dockerfile: dockerfile
     env_file:
       - .env
-    ports:
-      - 8080:8080
+    # ports:
+    #   - 8080:8080
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://${DATABASE_HOST}:3306/${DATABASE_DB}
     networks:
@@ -60,7 +60,7 @@ services:
       - MINIO_ROOT_PASSWORD=${AWS_S3_SECRET_KEY}
     command: server /data --console-address ":9001"
     ports:
-      - 9000:9000
+      # - 9000:9000
       - 9001:9001
     networks:
       - public
@@ -77,8 +77,8 @@ services:
         VITE_CARD_ID_FIXED: ${VITE_CARD_ID_FIXED}
     env_file:
       - .env
-    ports:
-      - "5173:5173"
+    # ports:
+    #   - "5173:5173"
     networks:
       - public
     depends_on:
@@ -102,12 +102,12 @@ services:
     depends_on:
       - db
     command:
-      - -url=jdbc:mysql://db:3306/${DATABASE_USER}
-      - -user=telco
-      - -password=telco_secret
+      - -url=jdbc:mysql://db:3306/${DATABASE_DB}
+      - -user=${DATABASE_USER}
+      - -password=${DATABASE_PASSWORD}
       - migrate
     volumes:
-      - ./db/migration-app:/flyway/sql
+      - ./db/migration:/flyway/sql
     networks:
       - private
   proxy:
@@ -127,9 +127,12 @@ services:
         condition: service_started
     networks:
       - public
+      - cloudflaretunnels_tunnel
 networks:
   public:
   private:
+  cloudflaretunnels_tunnel:
+    external: true
 volumes:
   db-data:
   storage-data:
