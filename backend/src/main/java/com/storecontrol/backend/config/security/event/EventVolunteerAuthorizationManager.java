@@ -1,4 +1,4 @@
-package com.storecontrol.backend.config.security.Event;
+package com.storecontrol.backend.config.security.event;
 
 import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.authorization.AuthorizationManager;
@@ -13,9 +13,9 @@ import java.util.function.Supplier;
 
 @Component
 @RequiredArgsConstructor
-public class EventManagementAuthorizationManager implements AuthorizationManager<RequestAuthorizationContext> {
+public class EventVolunteerAuthorizationManager implements AuthorizationManager<RequestAuthorizationContext> {
 
-    private static final Set<String> ALLOWED_EVENT_ROLES = Set.of("ROLE_MANAGEMENT", "ROLE_ADMIN");
+    private static final Set<String> ALLOWED_EVENT_ROLES = Set.of("ROLE_VOLUNTARY", "ROLE_MANAGEMENT", "ROLE_ADMIN");
 
     private final EventAccessEvaluator accessEvaluator;
 

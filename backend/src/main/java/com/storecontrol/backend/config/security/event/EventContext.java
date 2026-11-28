@@ -1,4 +1,4 @@
-package com.storecontrol.backend.config.security.Event;
+package com.storecontrol.backend.config.security.event;
 
 import com.storecontrol.backend.models.events.Event;
 import com.storecontrol.backend.models.users.Voluntary;

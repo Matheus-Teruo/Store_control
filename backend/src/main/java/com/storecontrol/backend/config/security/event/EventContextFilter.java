@@ -1,4 +1,4 @@
-package com.storecontrol.backend.config.security.Event;
+package com.storecontrol.backend.config.security.event;
 
 import java.io.IOException;
 import java.util.UUID;

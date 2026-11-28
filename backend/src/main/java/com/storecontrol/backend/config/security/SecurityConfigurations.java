@@ -16,9 +16,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-import com.storecontrol.backend.config.security.Event.EventContextFilter;
-import com.storecontrol.backend.config.security.Event.EventManagementAuthorizationManager;
-import com.storecontrol.backend.config.security.Event.EventVolunteerAuthorizationManager;
+import com.storecontrol.backend.config.security.event.EventContextFilter;
+import com.storecontrol.backend.config.security.event.EventManagementAuthorizationManager;
+import com.storecontrol.backend.config.security.event.EventVolunteerAuthorizationManager;
 import com.storecontrol.backend.config.security.handler.CustomAccessDeniedHandler;
 import com.storecontrol.backend.config.security.handler.CustomAuthenticationEntryPoint;
 import com.storecontrol.backend.config.security.permission.EndpointRule;

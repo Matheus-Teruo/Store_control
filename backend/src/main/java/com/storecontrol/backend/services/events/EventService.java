@@ -13,7 +13,6 @@ import com.storecontrol.backend.infra.exceptions.InvalidDatabaseQueryException;
 import com.storecontrol.backend.models.events.Event;
 import com.storecontrol.backend.models.events.request.CreateEventRequest;
 import com.storecontrol.backend.models.events.request.UpdateEventRequest;
-import com.storecontrol.backend.models.stands.products.Product;
 import com.storecontrol.backend.repositories.events.EventRepository;
 import com.storecontrol.backend.services.events.validation.EventValidation;
 import com.storecontrol.backend.services.stands.StorageService;
