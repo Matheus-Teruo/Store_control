@@ -11,17 +11,17 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface UserRepository extends JpaRepository<User, UUID> {
-    @Query("SELECT u FROM User u WHERE u.valid = true AND u.uuid = :uuid")
-    Optional<User> findByUuidValidTrue(UUID uuid);
+    @Query("SELECT u FROM User u WHERE u.valid = true AND u.id = :id")
+    Optional<User> findByIdValidTrue(UUID id);
 
     @Query("SELECT u FROM User u WHERE u.valid = true")
     List<User> findAllValidTrue();
 
-    boolean existsByUserUsername(String username);
+    boolean existsByUsername(String username);
 
     boolean existsByFullname(String fullname);
 
-    boolean existsByUuidAndFullname(UUID uuid, String fullname);
+    boolean existsByIdAndFullname(UUID id, String fullname);
 
-    UserDetails findByUserUsername(String username);
+    UserDetails findByUsername(String username);
 }

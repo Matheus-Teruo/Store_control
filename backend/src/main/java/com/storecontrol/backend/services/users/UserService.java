@@ -42,12 +42,12 @@ public class UserService {
   public User takeVoluntaryByUuid(UUID uuid){
     User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
     validation.checkUserPermission(uuid, user);
-    return repository.findByUuidValidTrue(uuid)
+    return repository.findByIdValidTrue(uuid)
         .orElseThrow(EntityNotFoundException::new);
   }
 
   public User safeTakeUserByUuid(UUID uuid) {
-    return repository.findByUuidValidTrue(uuid)
+    return repository.findByIdValidTrue(uuid)
         .orElseThrow(() -> new InvalidDatabaseQueryException(
             MessageResolver.getInstance().getMessage("service.exception.voluntary.get.validation.error"),
             MessageResolver.getInstance().getMessage("service.exception.voluntary.get.validation.message"),

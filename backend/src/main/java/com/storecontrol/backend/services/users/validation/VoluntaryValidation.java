@@ -53,7 +53,7 @@ public class VoluntaryValidation {
   }
 
   // public void checkNameDuplication(String username, String fullname) {
-  //   if (username != null && repository.existsByUserUsername(username)) {
+  //   if (username != null && repository.existsByUsername(username)) {
   //     throw new InvalidDatabaseInsertionException(
   //         MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.error"),
   //         MessageResolver.getInstance().getMessage("validation.voluntary.checkUsername.nameDuplication.message"),

@@ -29,7 +29,7 @@ public class S3ClientConfigure {
   public S3Client s3Client() {
     S3Client client;
 
-    if (props.endpoint() == null || props.endpoint().isBlank()) {
+    if (props.serverUrl() == null || props.serverUrl().isBlank()) {
       client = S3Client.builder()
           .region(Region.of(props.region()))
           .credentialsProvider(DefaultCredentialsProvider.builder().build())
@@ -40,7 +40,7 @@ public class S3ClientConfigure {
 
       client = S3Client.builder()
           .region(Region.of(props.region()))
-          .endpointOverride(URI.create(props.endpoint()))
+          .endpointOverride(URI.create(props.serverUrl()))
           .credentialsProvider(
               StaticCredentialsProvider.create(credentials)
           )
@@ -61,7 +61,7 @@ public class S3ClientConfigure {
 
     S3Presigner.Builder builder = S3Presigner.builder();
 
-    if (props.publicEndpoint() == null || props.publicEndpoint().isBlank()) {
+    if (props.publicUrl() == null || props.publicUrl().isBlank()) {
         builder.credentialsProvider(
                 DefaultCredentialsProvider.builder().build()
         );
@@ -71,7 +71,7 @@ public class S3ClientConfigure {
 
       builder
           .region(Region.of(props.region()))
-          .endpointOverride(URI.create(props.publicEndpoint()))
+          .endpointOverride(URI.create(props.publicUrl()))
           .credentialsProvider(
               StaticCredentialsProvider.create(credentials)
           )

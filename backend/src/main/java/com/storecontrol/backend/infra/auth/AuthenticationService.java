@@ -17,7 +17,7 @@ public class AuthenticationService implements UserDetailsService {
 
   @Override
   public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-    UserDetails userDetails = repository.findByUserUsername(username);
+    UserDetails userDetails = repository.findByUsername(username);
 
     if (userDetails == null) {
         throw new UsernameNotFoundException("Usuário não encontrado");

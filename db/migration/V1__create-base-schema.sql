@@ -185,7 +185,7 @@ CREATE TABLE transactions (
 
 -- Table for users
 CREATE TABLE users (
-    uuid BINARY(16) PRIMARY KEY,
+    id BINARY(16) PRIMARY KEY,
     username VARCHAR(255) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
     fullname VARCHAR(255) UNIQUE NOT NULL,
