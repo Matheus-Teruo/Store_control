@@ -73,8 +73,6 @@ services:
       dockerfile: dockerfile
       args:
         VITE_BACKEND_BASE_URL: ${VITE_BACKEND_BASE_URL}
-        VITE_SYSTEM_VERSION: ${VITE_SYSTEM_VERSION}
-        VITE_CARD_ID_FIXED: ${VITE_CARD_ID_FIXED}
     env_file:
       - .env
     # ports:

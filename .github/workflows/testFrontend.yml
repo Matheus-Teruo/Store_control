@@ -18,8 +18,6 @@ jobs:
     runs-on: "ubuntu-latest"
     env:
       VITE_BACKEND_BASE_URL: http://localhost:8080/
-      VITE_SYSTEM_VERSION: simple
-      VITE_CARD_ID_FIXED: "OrderCardSimple"
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
