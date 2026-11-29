@@ -7,7 +7,7 @@ import com.storecontrol.backend.models.users.User;
 public record ResponseUser(
     UUID uuid,
     String Fullname,
-    String voluntaryRole
+    String userRole
 ) {
 
   public ResponseUser(User user) {
