@@ -1,4 +1,4 @@
-import User from "@data/volunteers/User";
+import User from "@data/users/User";
 import { useContext, createContext } from "react";
 
 interface UserContextType {

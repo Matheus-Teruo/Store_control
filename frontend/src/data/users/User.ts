@@ -1,11 +1,13 @@
-import SummaryFunction from "./Function";
-import { VoluntaryRole } from "./Voluntary";
-
 export default interface User {
   uuid: string;
   firstName: string;
-  summaryFunction?: SummaryFunction | null;
-  voluntaryRole: VoluntaryRole;
+  userRole: UserRole;
+}
+
+export default interface UserSummary {
+  uuid: string;
+  fullname: string;
+  userRole: UserRole;
 }
 
 export interface SignupVoluntary {
@@ -18,4 +20,10 @@ export interface SignupVoluntary {
 export interface LoginVoluntary {
   username: string;
   password: string;
+}
+
+export enum UserRole {
+  USER = "user",
+  MANAGEMENT = "management",
+  ADMIN = "admin",
 }

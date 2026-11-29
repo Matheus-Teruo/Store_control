@@ -1,7 +1,7 @@
 import styles from "./StandSelect.module.scss";
 import { SummaryStand } from "@data/stands/Stand";
 import { useEffect, useState } from "react";
-import useStandService from "@service/stand/useStandService";
+import useStandService from "@service/stands/useStandService";
 import { InputStatus } from "@/components/utils/InputStatus";
 
 interface StandSelectProps {

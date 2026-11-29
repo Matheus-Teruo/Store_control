@@ -6,7 +6,7 @@ import {
 import { useEffect, useState } from "react";
 import Trade from "@data/operations/Trade";
 import useTradeService from "@service/operations/useTradeService";
-import activeConfig, { fixedCardID } from "@/config/activeConfig";
+import { fixedCardID } from "@/config/activeConfig";
 import GlassBackground from "@/components/GlassBackground";
 import Button from "@/components/utils/Button";
 import { CheckSVG, XSVG } from "@/assets/svg";
@@ -48,7 +48,7 @@ function TradeDetail({ hide, uuid }: TradeDetailProps) {
       try {
         setWaitingFetch("delete");
         await deleteTrade(
-          activeConfig.enableCard ? undefined : fixedCardID, // TODO: add a input to a car later
+          fixedCardID, // TODO: add a input to a car later
           uuid,
         );
         addNotification({

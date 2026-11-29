@@ -1,5 +1,5 @@
 import { SummaryRegister } from "@data/registers/Register";
-import { SummaryVoluntary } from "@data/volunteers/Voluntary";
+import { SummaryVoluntary } from "@data/users/Voluntary";
 
 export default interface Transaction {
   uuid: string;

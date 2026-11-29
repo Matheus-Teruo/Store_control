@@ -9,8 +9,8 @@ import {
   initialStandState,
   standReducer,
   updateStandPayload,
-} from "@reducer/stand/standReducer";
-import useStandService from "@service/stand/useStandService";
+} from "@reducer/stands/standReducer";
+import useStandService from "@service/stands/useStandService";
 import useRegisterService from "@service/registers/useRegisterService";
 import { useEffect, useReducer, useState } from "react";
 import AssociationSelect from "@/components/selects/AssociationSelect";

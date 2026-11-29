@@ -9,14 +9,14 @@ import {
 import { useUserContext } from "@context/UserContext/useUserContext";
 import { SummaryProduct } from "@data/stands/Product";
 import { initialPageState, pageReducer } from "@reducer/pageReducer";
-import useProductService from "@service/stand/useProductService";
+import useProductService from "@service/stands/useProductService";
 import { useCallback, useEffect, useReducer, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "@/components/utils/Button";
 import {
   initialTradeState,
   tradeReducer,
-} from "@reducer/operation/tradeReducer";
+} from "@reducer/operations/tradeReducer";
 import LastTradeList from "./LastTradeList";
 import FormTrade from "./FormTrade";
 import {

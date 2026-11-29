@@ -10,12 +10,12 @@ import { initialPageState, pageReducer } from "@reducer/pageReducer";
 import {
   initialPurchaseState,
   purchaseReducer,
-} from "@reducer/operation/purchaseReducer";
-import useProductService from "@service/stand/useProductService";
+} from "@reducer/operations/purchaseReducer";
+import useProductService from "@service/stands/useProductService";
 import { useEffect, useReducer, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Card from "@/components/utils/CardInput";
-import { VoluntaryRole } from "@data/volunteers/Voluntary";
+import { VoluntaryRole } from "@data/users/Voluntary";
 import FormPurchase from "./FormPurchase";
 import Button from "@/components/utils/Button";
 // import LastPurchaseList from "./LastPurchaseList";

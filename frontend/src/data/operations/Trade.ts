@@ -1,4 +1,4 @@
-import { SummaryVoluntary } from "@data/volunteers/Voluntary";
+import { SummaryVoluntary } from "@data/users/Voluntary";
 import Item, { CreateItem } from "./Item";
 import { PaymentType } from "./Recharge";
 

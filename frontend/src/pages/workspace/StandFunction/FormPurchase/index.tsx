@@ -11,9 +11,9 @@ import { SummaryProduct } from "@data/stands/Product";
 import {
   createPurchasePayload,
   PurchaseAction,
-} from "@reducer/operation/purchaseReducer";
+} from "@reducer/operations/purchaseReducer";
 import usePurchaseService from "@service/operations/usePurchaseService";
-import useProductService from "@service/stand/useProductService";
+import useProductService from "@service/stands/useProductService";
 import { useEffect, useState } from "react";
 
 type FormPurchaseProps = {

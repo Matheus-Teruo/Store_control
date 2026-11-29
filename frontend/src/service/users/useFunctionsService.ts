@@ -1,6 +1,6 @@
 import useAxios from "@/axios/useAxios";
 import { useSafeRequest } from "@/axios/useHandleRequest";
-import SummaryFunction from "@data/volunteers/Function";
+import SummaryFunction from "@data/users/Function";
 import { useCallback } from "react";
 
 const useFunctionService = () => {

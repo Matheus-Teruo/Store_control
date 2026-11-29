@@ -1,7 +1,7 @@
 import styles from "./SingleTagSelect.module.scss";
 import { useEffect, useState } from "react";
 import Tag from "@data/stands/Tag";
-import useTagService from "@service/stand/useTagService";
+import useTagService from "@service/stands/useTagService";
 import { isColorDark } from "@/utils/colorTextTag";
 
 interface TagSelectProps {

@@ -7,15 +7,15 @@ import {
   MessageType,
   useAlertsContext,
 } from "@context/AlertsContext/useAlertsContext";
-import useCustomerService from "@service/customer/useCustomerService";
-import useProductService from "@service/stand/useProductService";
+import useCustomerService from "@service/customers/useCustomerService";
+import useProductService from "@service/stands/useProductService";
 import Button from "@/components/utils/Button";
 import QRcodeReader from "@/components/QRcodeReader";
 import CardInput from "@/components/utils/CardInput";
 import { ImageSVG, QRcodeScanSVG } from "@/assets/svg";
 import Logo from "@/assets/image/LogoStoreControl.png";
 import { PaymentStringMetadata } from "@/components/selects/PaymentSelect/paymentMetadata";
-import useStandService from "@service/stand/useStandService";
+import useStandService from "@service/stands/useStandService";
 import { SummaryStand } from "@data/stands/Stand";
 import activeConfig from "@/config/activeConfig";
 

@@ -4,7 +4,7 @@ import Event, {
   CreateEvent,
   SummaryEvent,
   UpdateEvent,
-} from "@data/event/Event";
+} from "@data/events/Event";
 import { PaginatedResponse } from "@service/PagesType";
 import { useCallback } from "react";
 

@@ -9,7 +9,7 @@ import {
   initialRegisterState,
   registerReducer,
   updateRegisterPayload,
-} from "@reducer/register/registerReducer";
+} from "@reducer/registers/registerReducer";
 import useRegisterService from "@service/registers/useRegisterService";
 import { useEffect, useReducer, useState } from "react";
 import Input from "@/components/utils/ProductInput";

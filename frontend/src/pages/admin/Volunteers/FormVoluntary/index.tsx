@@ -10,12 +10,12 @@ import {
   updateVoluntaryFunctionPayload,
   updateVoluntaryRolePayload,
   voluntaryReducer,
-} from "@reducer/voluntary/voluntaryReducer";
-import useVoluntaryService from "@service/voluntary/useVoluntaryService";
+} from "@reducer/users/voluntaryReducer";
+import useVoluntaryService from "@service/users/useVoluntaryService";
 import { useEffect, useReducer, useState } from "react";
 import FunctionSelect from "../../../../components/selects/FunctionSelect";
 import RoleSelect from "../../../../components/selects/RoleSelect";
-import { VoluntaryRole } from "@data/volunteers/Voluntary";
+import { VoluntaryRole } from "@data/users/Voluntary";
 import GlassBackground from "@/components/GlassBackground";
 import { CheckSVG, XSVG } from "@/assets/svg";
 import { VoluntaryRoleMetadata } from "@/components/selects/RoleSelect/voluntaryRoleMetadata";

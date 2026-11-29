@@ -1,5 +1,5 @@
 import styles from "./RoleSelect.module.scss";
-import { VoluntaryRole } from "@data/volunteers/Voluntary";
+import { VoluntaryRole } from "@data/users/Voluntary";
 import { VoluntaryRoleMetadata } from "./voluntaryRoleMetadata";
 
 interface RoleSelectProps {

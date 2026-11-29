@@ -14,9 +14,9 @@ import { SummaryProduct } from "@data/stands/Product";
 import {
   initialRechargeState,
   rechargeReducer,
-} from "@reducer/operation/rechargeReducer";
+} from "@reducer/operations/rechargeReducer";
 import useRechargeService from "@service/operations/useRechargeService";
-import useProductService from "@service/stand/useProductService";
+import useProductService from "@service/stands/useProductService";
 import { useEffect, useReducer, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CardInput from "@/components/utils/CardInput";

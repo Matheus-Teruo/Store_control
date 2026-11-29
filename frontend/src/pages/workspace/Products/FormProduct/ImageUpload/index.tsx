@@ -1,7 +1,7 @@
 import styles from "./ImageUpload.module.scss";
 import { useRef, useState } from "react";
 import ImageCropper from "./ImageCropper";
-import useProductService from "@service/stand/useProductService";
+import useProductService from "@service/stands/useProductService";
 import Button from "@/components/utils/Button";
 import { CropSVG, ImageSVG, UploadSVG } from "@/assets/svg";
 

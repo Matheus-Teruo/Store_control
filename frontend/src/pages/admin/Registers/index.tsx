@@ -14,7 +14,7 @@ import { useNavigate } from "react-router-dom";
 import Button from "@/components/utils/Button";
 import { EditSVG, PlusSVG } from "@/assets/svg";
 import { SummaryStand } from "@data/stands/Stand";
-import useStandService from "@service/stand/useStandService";
+import useStandService from "@service/stands/useStandService";
 import useRegisterService from "@service/registers/useRegisterService";
 import FormRegister from "./FormRegister";
 import activeConfig from "@/config/activeConfig";

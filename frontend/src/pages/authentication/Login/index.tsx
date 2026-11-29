@@ -4,7 +4,7 @@ import Button from "@/components/utils/Button";
 import { ButtonHTMLType } from "@/components/utils/Button/ButtonHTMLType";
 import Input from "@/components/utils/AuthInput";
 import { useReducer, useState } from "react";
-import useUserService from "@service/voluntary/useUserService";
+import useUserService from "@service/users/useAuthService";
 import {
   MessageType,
   useAlertsContext,
@@ -14,7 +14,7 @@ import {
   initialUserState,
   loginPayload,
   userReducer,
-} from "@reducer/voluntary/userReducer";
+} from "@reducer/users/userReducer";
 import {
   ArrowRightSVG,
   LockPadCloseSVG,

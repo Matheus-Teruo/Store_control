@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { InputStatus } from "@/components/utils/InputStatus";
 import { MinusSVG, PlusSVG } from "@/assets/svg";
 import Button from "@/components/utils/Button";
-import useProductService from "@service/stand/useProductService";
+import useProductService from "@service/stands/useProductService";
 import { SummaryProduct } from "@data/stands/Product";
 import { CreateProductCombo } from "@data/stands/ProductCombo";
 

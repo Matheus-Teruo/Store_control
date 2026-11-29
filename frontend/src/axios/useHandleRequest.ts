@@ -13,7 +13,7 @@ export const useSafeRequest = () => {
       } catch (error) {
         if (axios.isAxiosError<ApiError>(error)) {
           handleApiError(error);
-          if (error.response?.data && error.response?.data) throw error.response.data;
+          if (error.response && error.response?.data) throw error.response.data;
         }
 
         console.error(error);
@@ -23,8 +23,24 @@ export const useSafeRequest = () => {
     [handleApiError],
   );
 
+  const silentRequest = useCallback(
+    async <T>(request: () => Promise<T>): Promise<T> => {
+      try {
+        return await request();
+      } catch (error) {
+        if (axios.isAxiosError<ApiError>(error)) {
+          if (error.response && error.response?.data) throw error.response.data;
+        }
+
+        console.error(error);
+        throw error;
+      }
+    },
+    [handleApiError],
+  );
 
   return {
-    safeRequest
+    safeRequest,
+    silentRequest
   };
 };

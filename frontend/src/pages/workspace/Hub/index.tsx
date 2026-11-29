@@ -11,7 +11,7 @@ import Logo from "@/assets/image/LogoStoreControl.png";
 import { useUserContext } from "@context/UserContext/useUserContext";
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { VoluntaryRole } from "@data/volunteers/Voluntary";
+import { VoluntaryRole } from "@data/users/Voluntary";
 import activeConfig from "@/config/activeConfig";
 
 function Hub() {

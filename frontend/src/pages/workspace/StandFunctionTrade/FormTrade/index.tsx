@@ -21,9 +21,9 @@ import { SummaryProduct } from "@data/stands/Product";
 import {
   createTradePayload,
   TradeAction,
-} from "@reducer/operation/tradeReducer";
+} from "@reducer/operations/tradeReducer";
 import useTradeService from "@service/operations/useTradeService";
-import useProductService from "@service/stand/useProductService";
+import useProductService from "@service/stands/useProductService";
 import { useEffect, useState } from "react";
 import GlassBackground from "@/components/GlassBackground";
 import { createQRcodeImage } from "@/utils/createQRcode";

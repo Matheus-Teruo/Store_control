@@ -1,7 +1,7 @@
 import styles from "./AssociationSelect.module.scss";
 import { InputStatus } from "@/components/utils/InputStatus";
 import { SummaryAssociation } from "@data/stands/Association";
-import useAssociationService from "@service/stand/useAssociationService";
+import useAssociationService from "@service/stands/useAssociationService";
 import { useEffect, useState } from "react";
 
 interface AssociationSelectProps {

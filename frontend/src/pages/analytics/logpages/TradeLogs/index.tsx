@@ -16,7 +16,7 @@ import {
 import { useUserContext } from "@context/UserContext/useUserContext";
 import { useNavigate } from "react-router-dom";
 import { PaymentStringMetadata } from "@/components/selects/PaymentSelect/paymentMetadata";
-import useStandService from "@service/stand/useStandService";
+import useStandService from "@service/stands/useStandService";
 import { SummaryStand } from "@data/stands/Stand";
 import { InfoSVG } from "@/assets/svg";
 

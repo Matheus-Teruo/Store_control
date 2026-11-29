@@ -10,7 +10,7 @@ import { useUserContext } from "@context/UserContext/useUserContext";
 import Card, { CardStatusMetadata } from "@data/customers/Card";
 import { formReducer, initialFormState } from "@reducer/formReducer";
 import { initialPageState, pageReducer } from "@reducer/pageReducer";
-import useCardService from "@service/customer/useCardService";
+import useCardService from "@service/customers/useCardService";
 import { useCallback, useEffect, useReducer, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FormCard from "./FormCard";

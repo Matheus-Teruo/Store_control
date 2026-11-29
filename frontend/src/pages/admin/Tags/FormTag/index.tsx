@@ -9,9 +9,9 @@ import {
   initialTagState,
   tagReducer,
   updateTagPayload,
-} from "@reducer/stand/tagReducer";
+} from "@reducer/stands/tagReducer";
 import Input from "@/components/utils/ProductInput";
-import useTagService from "@service/stand/useTagService";
+import useTagService from "@service/stands/useTagService";
 import { useEffect, useReducer, useState } from "react";
 import Button from "@/components/utils/Button";
 import { CheckSVG, XSVG } from "@/assets/svg";

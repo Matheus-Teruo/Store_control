@@ -1,5 +1,5 @@
 import { SummaryCustomer } from "@data/customers/Customer";
-import { SummaryVoluntary } from "@data/volunteers/Voluntary";
+import { SummaryVoluntary } from "@data/users/Voluntary";
 import Item, { CreateItem, UpdateItem } from "./Item";
 
 export default interface Purchase {

@@ -1,5 +1,5 @@
 import styles from "./MultTagSelect.module.scss";
-import useTagService from "@service/stand/useTagService";
+import useTagService from "@service/stands/useTagService";
 import { useEffect, useState } from "react";
 import Tag from "@data/stands/Tag";
 import { InputStatus } from "@/components/utils/InputStatus";

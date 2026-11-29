@@ -10,7 +10,7 @@ import { useUserContext } from "@context/UserContext/useUserContext";
 import { SummaryAssociation } from "@data/stands/Association";
 import { formReducer, initialFormState } from "@reducer/formReducer";
 import { initialPageState, pageReducer } from "@reducer/pageReducer";
-import useAssociationService from "@service/stand/useAssociationService";
+import useAssociationService from "@service/stands/useAssociationService";
 import { useCallback, useEffect, useReducer, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FormAssociation from "./FormAssociation";

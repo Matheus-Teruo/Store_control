@@ -1,7 +1,7 @@
 import configs, { Config } from "./config";
 
-const activeVersion = import.meta.env.VITE_SYSTEM_VERSION || "simple";
-export const fixedCardID = import.meta.env.VITE_ORDER_CARD_ID_FIXED;
+const activeVersion = "simple";
+export const fixedCardID = "CardSimpleMode0";
 
 const activeConfig: Config = configs[activeVersion];
 

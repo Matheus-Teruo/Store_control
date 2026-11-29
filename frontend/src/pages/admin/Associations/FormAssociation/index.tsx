@@ -11,9 +11,9 @@ import {
   createAssociationPayload,
   initialAssociationState,
   updateAssociationPayload,
-} from "@reducer/stand/associationReducer";
+} from "@reducer/stands/associationReducer";
 import Input from "@/components/utils/ProductInput";
-import useAssociationService from "@service/stand/useAssociationService";
+import useAssociationService from "@service/stands/useAssociationService";
 import { useEffect, useReducer, useState } from "react";
 import { CheckSVG, XSVG } from "@/assets/svg";
 import GlassBackground from "@/components/GlassBackground";

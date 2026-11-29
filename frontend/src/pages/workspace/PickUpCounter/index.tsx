@@ -3,7 +3,7 @@ import Logo from "@/assets/image/LogoStoreControl.png";
 import { SummaryProduct } from "@data/stands/Product";
 import { SummaryStand } from "@data/stands/Stand";
 import { CustomerCard } from "@data/customers/Customer";
-import useProductService from "@service/stand/useProductService";
+import useProductService from "@service/stands/useProductService";
 import { useEffect, useReducer, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "@/components/utils/Button";
@@ -19,15 +19,15 @@ import {
   MessageType,
   useAlertsContext,
 } from "@context/AlertsContext/useAlertsContext";
-import useCustomerService from "@service/customer/useCustomerService";
-import useStandService from "@service/stand/useStandService";
+import useCustomerService from "@service/customers/useCustomerService";
+import useStandService from "@service/stands/useStandService";
 import CardInput from "@/components/utils/CardInput";
 import QRcodeReader from "@/components/QRcodeReader";
 import activeConfig from "@/config/activeConfig";
 import {
   initialPickUpCounterState,
   pickUpCounterReducer,
-} from "@reducer/operation/pickUpCounterReducer";
+} from "@reducer/operations/pickUpCounterReducer";
 
 enum CardStatus {
   NoCard = "NoCard",

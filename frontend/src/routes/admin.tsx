@@ -6,6 +6,7 @@ import Registers from "@/pages/admin/Registers";
 import Tags from "@/pages/admin/Tags";
 import Volunteers from "@/pages/admin/Volunteers";
 import { Route, Routes } from "react-router-dom";
+import Events from "@/pages/admin/Events";
 
 function AdminRoutesComponent() {
   return (
@@ -14,6 +15,7 @@ function AdminRoutesComponent() {
       <Route path="" element={<AdminHeader />}>
         <Route path="associations" element={<Associations />} />
         <Route path="cards" element={<Cards />} />
+        <Route path="events" element={<Events />} />
         <Route path="stands" element={<Stands />} />
         <Route path="registers" element={<Registers />} />
         <Route path="volunteers" element={<Volunteers />} />

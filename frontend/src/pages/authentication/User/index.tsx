@@ -2,8 +2,8 @@ import styles from "./User.module.scss";
 import { ReactElement, useEffect, useReducer, useState } from "react";
 import Button from "@/components/utils/Button";
 import Input from "@/components/utils/AuthInput";
-import useVoluntaryService from "@service/voluntary/useVoluntaryService";
-import Voluntary, { VoluntaryRole } from "@/data/volunteers/Voluntary";
+import useVoluntaryService from "@service/users/useVoluntaryService";
+import Voluntary, { VoluntaryRole } from "@data/users/Voluntary";
 import { useUserContext } from "@context/UserContext/useUserContext";
 import { useNavigate } from "react-router-dom";
 import {
@@ -11,7 +11,7 @@ import {
   useAlertsContext,
 } from "@context/AlertsContext/useAlertsContext";
 import { isUserLogged, isUserUnlogged } from "@/utils/checkAuthentication";
-import { initialUserState, userReducer } from "@reducer/voluntary/userReducer";
+import { initialUserState, userReducer } from "@reducer/users/userReducer";
 import {
   AwardSVG,
   BadgeSVG,

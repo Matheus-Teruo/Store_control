@@ -4,7 +4,7 @@ import GlassBackground from "@/components/GlassBackground";
 import Button from "@/components/utils/Button";
 import { isColorDark } from "@/utils/colorTextTag";
 import Product from "@data/stands/Product";
-import useProductService from "@service/stand/useProductService";
+import useProductService from "@service/stands/useProductService";
 import { useEffect, useState } from "react";
 
 type ItemDetailsProps = {

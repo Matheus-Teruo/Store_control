@@ -1,7 +1,7 @@
-import User from "@data/volunteers/User";
+import User from "@data/users/User";
 import React, { useCallback, useEffect, useState } from "react";
 import { UserContext } from "./useUserContext";
-import useUserService from "@service/voluntary/useUserService";
+import useUserService from "@service/users/useAuthService";
 import { isApiError } from "@/utils/checkApiResponse";
 
 const LOCAL_STORAGE_KEY = "loggedInUser";

@@ -7,8 +7,8 @@ import {
   MessageType,
   useAlertsContext,
 } from "@context/AlertsContext/useAlertsContext";
-import { cardReducer, initialCardState } from "@reducer/customer/cardReducer";
-import useCardService from "@service/customer/useCardService";
+import { cardReducer, initialCardState } from "@reducer/customers/cardReducer";
+import useCardService from "@service/customers/useCardService";
 import { useReducer, useState } from "react";
 import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";

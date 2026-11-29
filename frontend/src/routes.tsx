@@ -11,6 +11,7 @@ import NotFound from "./pages/NotFound";
 import Home from "./pages/public/Home";
 import { Suspense, lazy } from "react";
 import LoadingPage from "./pages/LoadingPage";
+import Calendar from "./pages/public/Calendar";
 
 const LazyWorkspaceRoutes = lazy(() => import("./routes/workspace"));
 const LazyAnalyticsRoutes = lazy(() => import("./routes/analytics"));
@@ -23,9 +24,10 @@ function AppRouter() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/" element={<PublicHeader />}>
-          <Route path="/menu" element={<Menu />} />
-          <Route path="/card" element={<Card />} />
+        <Route path="/card" element={<Card />} />
           <Route path="/card/:cardID" element={<Card />} />
+          <Route path="/calendar" element={<Calendar />} />
+          <Route path="/menu" element={<Menu />} />
         </Route>
         <Route path="/auth" element={<AuthPage />}>
           <Route path="signup" element={<Signup />} />

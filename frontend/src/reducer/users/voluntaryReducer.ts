@@ -3,7 +3,7 @@ import Voluntary, {
   UpdateVoluntaryFunction,
   UpdateVoluntaryRole,
   VoluntaryRole,
-} from "@data/volunteers/Voluntary";
+} from "@data/users/Voluntary";
 
 type VoluntaryAction =
   | { type: "SET_VOLUNTARY"; payload: Voluntary }

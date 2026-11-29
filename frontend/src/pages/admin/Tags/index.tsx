@@ -3,7 +3,7 @@ import Tag from "@data/stands/Tag";
 import Logo from "@/assets/image/LogoStoreControl.png";
 import { useCallback, useEffect, useReducer, useState } from "react";
 import Button from "@/components/utils/Button";
-import useTagService from "@service/stand/useTagService";
+import useTagService from "@service/stands/useTagService";
 import { initialPageState, pageReducer } from "@reducer/pageReducer";
 import {
   isAdmin,

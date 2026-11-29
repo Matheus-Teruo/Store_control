@@ -1,4 +1,4 @@
-import { VoluntaryRole } from "@data/volunteers/Voluntary";
+import { VoluntaryRole } from "@data/users/Voluntary";
 
 export const VoluntaryRoleMetadata: Record<VoluntaryRole, { label: string }> = {
   [VoluntaryRole.VOLUNTARY]: { label: "Voluntario" },

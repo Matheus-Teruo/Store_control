@@ -9,14 +9,14 @@ import { useUserContext } from "@context/UserContext/useUserContext";
 import { SummaryStand } from "@data/stands/Stand";
 import { formReducer, initialFormState } from "@reducer/formReducer";
 import { initialPageState, pageReducer } from "@reducer/pageReducer";
-import useStandService from "@service/stand/useStandService";
+import useStandService from "@service/stands/useStandService";
 import { useCallback, useEffect, useReducer, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FormStand from "./FormStand";
 import Button from "@/components/utils/Button";
 import { EditSVG, PlusSVG } from "@/assets/svg";
 import { SummaryAssociation } from "@data/stands/Association";
-import useAssociationService from "@service/stand/useAssociationService";
+import useAssociationService from "@service/stands/useAssociationService";
 
 function Stands() {
   const [stands, setStands] = useState<SummaryStand[]>([]);

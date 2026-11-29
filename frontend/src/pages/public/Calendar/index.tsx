@@ -1,11 +1,11 @@
-import styles from "./Card.module.scss";
+import styles from "./Calendar.module.scss";
 import { useEffect, useReducer, useState } from "react";
-import { SummaryEvent } from "@data/event/Event";
-import useEventService from "@service/event/useEventService";
+import { SummaryEvent } from "@data/events/Event";
+import useEventService from "@service/events/useEventService";
 import { initialPageState, pageReducer } from "@reducer/pageReducer";
 import { ImageSVG } from "@/assets/svg";
 
-function Events() {
+function Calendar() {
   const [page, pageDispatch] = useReducer(
     pageReducer,
     initialPageState,
@@ -98,4 +98,4 @@ function Events() {
   );
 }
 
-export default Events;
+export default Calendar;

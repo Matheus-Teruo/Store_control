@@ -3,7 +3,7 @@ import {
   regexLeterSpace,
   regexPassword,
 } from "@/utils/regex";
-import { LoginVoluntary, SignupVoluntary } from "@data/volunteers/User";
+import { LoginVoluntary, SignupVoluntary } from "@data/users/User";
 
 type SignupAction =
   | { type: "SET_USERNAME"; payload: string }

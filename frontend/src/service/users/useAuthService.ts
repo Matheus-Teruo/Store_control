@@ -1,17 +1,17 @@
 import useAxios from "@/axios/useAxios";
 import { useSafeRequest } from "@/axios/useHandleRequest";
-import User, { LoginVoluntary, SignupVoluntary } from "@data/volunteers/User";
-import Voluntary from "@data/volunteers/Voluntary";
+import User, { LoginVoluntary, SignupVoluntary } from "@data/users/User";
+import Voluntary from "@data/users/Voluntary";
 import { useCallback } from "react";
 
-const useUserService = () => {
+const useAuthService = () => {
   const api = useAxios();
-  const { safeRequest } = useSafeRequest();
+  const { safeRequest, silentRequest } = useSafeRequest();
 
   const signupVoluntary = useCallback(
     async (user: SignupVoluntary): Promise<Voluntary> =>
       safeRequest(() =>
-        api.post<Voluntary>("user/signup", user).then((res) => res.data),
+        api.post<Voluntary>("auth/signup", user).then((res) => res.data),
       ),
     [api, safeRequest],
   );
@@ -19,15 +19,15 @@ const useUserService = () => {
   const loginVoluntary = useCallback(
     async (user: LoginVoluntary): Promise<User> =>
       safeRequest(() =>
-        api.post<User>("user/login", user).then((res) => res.data),
+        api.post<User>("auth/login", user).then((res) => res.data),
       ),
     [api, safeRequest],
   );
 
   const getUser = useCallback(
     async (): Promise<User> =>
-      safeRequest(() =>
-        api.get<User>("/user/check").then((res) => res.data),
+      silentRequest(() =>
+        api.get<User>("/auth/check").then((res) => res.data),
       ),
     [api, safeRequest],
   );
@@ -35,7 +35,7 @@ const useUserService = () => {
   const logoutVoluntary = useCallback(
     async (): Promise<void> =>
       safeRequest(() =>
-        api.post<void>("/user/logout").then((res) => res.data),
+        api.post<void>("/auth/logout").then((res) => res.data),
       ),
     [api, safeRequest],
   );
@@ -48,4 +48,4 @@ const useUserService = () => {
   };
 };
 
-export default useUserService;
+export default useAuthService;

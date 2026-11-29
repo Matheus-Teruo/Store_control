@@ -13,8 +13,8 @@ import {
   initialProductState,
   productReducer,
   updateProductPayload,
-} from "@reducer/stand/productReducer";
-import useProductService from "@service/stand/useProductService";
+} from "@reducer/stands/productReducer";
+import useProductService from "@service/stands/useProductService";
 import { useEffect, useReducer, useState } from "react";
 import ImageUpload from "./ImageUpload";
 import Product from "@data/stands/Product";

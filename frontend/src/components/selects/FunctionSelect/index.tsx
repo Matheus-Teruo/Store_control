@@ -1,7 +1,7 @@
 import activeConfig from "@/config/activeConfig";
 import styles from "./FunctionSelect.module.scss";
-import SummaryFunction from "@data/volunteers/Function";
-import useFunctionService from "@service/voluntary/useFunctionsService";
+import SummaryFunction from "@data/users/Function";
+import useFunctionService from "@service/users/useFunctionsService";
 import { useEffect, useState } from "react";
 
 interface FunctionSelectProps {

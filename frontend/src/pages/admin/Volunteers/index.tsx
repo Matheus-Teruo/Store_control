@@ -7,10 +7,10 @@ import {
   isUserUnlogged,
 } from "@/utils/checkAuthentication";
 import { useUserContext } from "@context/UserContext/useUserContext";
-import { SummaryVoluntary, VoluntaryRole } from "@data/volunteers/Voluntary";
+import { SummaryVoluntary, VoluntaryRole } from "@data/users/Voluntary";
 import { formReducer, initialFormState } from "@reducer/formReducer";
 import { initialPageState, pageReducer } from "@reducer/pageReducer";
-import useVoluntaryService from "@service/voluntary/useVoluntaryService";
+import useVoluntaryService from "@service/users/useVoluntaryService";
 import {
   ReactElement,
   useCallback,
@@ -23,7 +23,7 @@ import FormVoluntary from "./FormVoluntary";
 import { AwardSVG, CircleSVG, EditSVG, ToolSVG } from "@/assets/svg";
 import Button from "@/components/utils/Button";
 import { SummaryAssociation } from "@data/stands/Association";
-import useAssociationService from "@service/stand/useAssociationService";
+import useAssociationService from "@service/stands/useAssociationService";
 
 const VoluntaryRoleMetadata: Record<
   VoluntaryRole,

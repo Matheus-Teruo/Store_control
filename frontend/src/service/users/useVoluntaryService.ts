@@ -5,7 +5,7 @@ import Voluntary, {
   UpdateVoluntary,
   UpdateVoluntaryFunction,
   UpdateVoluntaryRole,
-} from "@/data/volunteers/Voluntary";
+} from "@data/users/Voluntary";
 import { PaginatedResponse } from "@service/PagesType";
 import { useCallback } from "react";
 
