@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.context.SecurityContextHolder;
 // import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
@@ -52,6 +53,12 @@ public class VoluntaryService {
     //  TODO: pegar voluntary do event
     // validation.checkVoluntaryPermission(uuid, user);
     return repository.findByUuidValidTrue(uuid)
+        .orElseThrow(EntityNotFoundException::new);
+  }
+
+  public Voluntary takeVoluntaryByEventUuid(UUID eventUuid){
+    User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+    return repository.findByEventUuidValidTrue(user.getId(), eventUuid)
         .orElseThrow(EntityNotFoundException::new);
   }
 

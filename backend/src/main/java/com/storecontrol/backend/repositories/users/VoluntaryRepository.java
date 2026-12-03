@@ -14,6 +14,9 @@ public interface VoluntaryRepository extends JpaRepository<Voluntary, UUID> {
   @Query("SELECT v FROM Voluntary v WHERE v.valid = true AND v.uuid = :uuid")
   Optional<Voluntary> findByUuidValidTrue(UUID uuid);
 
+  @Query("SELECT v FROM Voluntary v WHERE v.valid = true AND v.user.id = :userUuid AND v.event.uuid = :eventUuid")
+  Optional<Voluntary> findByEventUuidValidTrue(UUID userUuid, UUID eventUuid);
+
   @Query("SELECT v FROM Voluntary v WHERE v.valid = true AND v.eventUuid = :eventUuid AND v.user.id = :userId")
   Optional<Voluntary> findByUserIdAndEventIdValidTrue(UUID userId, UUID eventUuid);
 

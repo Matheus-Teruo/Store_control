@@ -47,6 +47,15 @@ public class VoluntaryController {
     return ResponseEntity.ok(response);
   }
 
+  @GetMapping("event/{eventUuid}")
+  public ResponseEntity<ResponseVoluntary> readVoluntaryByEventUuid(
+      @PathVariable @Valid UUID eventUuid
+    ) {
+    var response = new ResponseVoluntary(service.takeVoluntaryByEventUuid(eventUuid));
+
+    return ResponseEntity.ok(response);
+  }
+
   @GetMapping
   public ResponseEntity<Page<ResponseSummaryVoluntary>> readVolunteers(
       Pageable pageable
