@@ -1,8 +1,8 @@
 import useAxios from "@/axios/useAxios";
 import { useSafeRequest } from "@/axios/useHandleRequest";
 import Voluntary, {
+  CreateVoluntary,
   SummaryVoluntary,
-  UpdateVoluntary,
   UpdateVoluntaryFunction,
   UpdateVoluntaryRole,
 } from "@data/users/Voluntary";
@@ -13,11 +13,29 @@ const useVoluntaryService = () => {
   const api = useAxios();
   const { safeRequest } = useSafeRequest();
 
+  const createVoluntary = useCallback(
+      async (voluntary: CreateVoluntary): Promise<Voluntary> =>
+        safeRequest(() =>
+          api.post<Voluntary>("volunteers", voluntary).then((res) => res.data),
+        ),
+      [api, safeRequest],
+    );
+
   const getVoluntary = useCallback(
     async (voluntaryUuid: string): Promise<Voluntary> =>
       safeRequest(() =>
         api
           .get<Voluntary>(`volunteers/${voluntaryUuid}`)
+          .then((res) => res.data),
+      ),
+    [api, safeRequest],
+  );
+
+  const getVoluntaryByEventUuid = useCallback(
+    async (eventUuid: string): Promise<Voluntary> =>
+      safeRequest(() =>
+        api
+          .get<Voluntary>(`volunteers/event/${eventUuid}`)
           .then((res) => res.data),
       ),
     [api, safeRequest],
@@ -43,14 +61,6 @@ const useVoluntaryService = () => {
     async (): Promise<SummaryVoluntary[]> =>
       safeRequest(() =>
         api.get<SummaryVoluntary[]>("volunteers/list").then((res) => res.data),
-      ),
-    [api, safeRequest],
-  );
-
-  const updateVoluntary = useCallback(
-    async (voluntary: UpdateVoluntary): Promise<Voluntary> =>
-      safeRequest(() =>
-        api.put<Voluntary>("/volunteers", voluntary).then((res) => res.data),
       ),
     [api, safeRequest],
   );
@@ -102,10 +112,11 @@ const useVoluntaryService = () => {
   );
 
   return {
+    createVoluntary,
     getVoluntary,
+    getVoluntaryByEventUuid,
     getVolunteers,
     getListVolunteers,
-    updateVoluntary,
     updateVoluntaryFunction,
     updateVoluntaryRole,
     updatePassword,

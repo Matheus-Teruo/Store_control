@@ -10,7 +10,7 @@ import { useCallback } from "react";
 
 const useEventService = () => {
   const api = useAxios();
-  const { safeRequest } = useSafeRequest();
+  const { safeRequest, silentRequest } = useSafeRequest();
 
   const createEvent = useCallback(
     async (eventData:   CreateEvent,
@@ -27,6 +27,14 @@ const useEventService = () => {
         api.get<Event>(`events/${eventUuid}`).then((res) => res.data),
       ),
     [api, safeRequest],
+  );
+
+  const getEventSilent = useCallback(
+    async (eventUuid: string): Promise<Event> =>
+      silentRequest(() =>
+        api.get<Event>(`events/${eventUuid}`).then((res) => res.data),
+      ),
+    [api, silentRequest],
   );
 
   const getEvents = useCallback(
@@ -72,6 +80,7 @@ const useEventService = () => {
   return {
     createEvent,
     getEvent,
+    getEventSilent,
     getEvents,
     listEvents,
     updateEvent,

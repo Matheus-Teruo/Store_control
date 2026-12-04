@@ -10,14 +10,14 @@ export default interface UserSummary {
   userRole: UserRole;
 }
 
-export interface SignupVoluntary {
+export interface SignupUser {
   username: string;
   password: string;
   fullname: string;
   associationKey: string;
 }
 
-export interface LoginVoluntary {
+export interface LoginUser {
   username: string;
   password: string;
 }
