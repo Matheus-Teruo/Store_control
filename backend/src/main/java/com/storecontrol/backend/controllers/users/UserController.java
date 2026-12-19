@@ -29,7 +29,7 @@ public class UserController {
 
   private final UserService service;
 
-  @GetMapping("/{userUuid")
+  @GetMapping("/{userUuid}")
   public ResponseEntity<ResponseUserDetails> readUserDetails(
       @PathVariable @Valid UUID userUuid
   ) {
