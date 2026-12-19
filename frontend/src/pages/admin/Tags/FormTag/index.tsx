@@ -18,7 +18,6 @@ import { CheckSVG, XSVG } from "@/assets/svg";
 import { ButtonHTMLType } from "@/components/utils/Button/ButtonHTMLType";
 import GlassBackground from "@/components/GlassBackground";
 import ColorSelect from "@/components/selects/ColorSelect";
-import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
 
 type FormTagProps = {
@@ -61,7 +60,7 @@ function FormTag({ type, hide, tag }: FormTagProps) {
       });
       dispatch({ type: "RESET" });
       hide();
-    } catch (error: ApiError | any) {
+    } catch (error: unknown) {
       if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
     } finally {
       setTouched(true);
@@ -83,7 +82,7 @@ function FormTag({ type, hide, tag }: FormTagProps) {
         });
         dispatch({ type: "RESET" });
         hide();
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
       } finally {
         setTouched(true);

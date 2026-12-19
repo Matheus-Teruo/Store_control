@@ -25,7 +25,6 @@ import GlassBackground from "@/components/GlassBackground";
 import MultTagSelect from "@/components/selects/TagSelect/MultTagSelect";
 import ComponentWrapper from "@/components/ComponentWrapper";
 import ProductCombosSelect from "@/components/selects/ProductCombosSelect";
-import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
 
 type FormPurchaseProps = {
@@ -92,7 +91,7 @@ function FormProduct({ type, hide, uuid }: FormPurchaseProps) {
       });
       dispatch({ type: "RESET" });
       hide();
-    } catch (error: ApiError | any) {
+    } catch (error: unknown) {
       if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
     } finally {
       setTouched(true);
@@ -114,7 +113,7 @@ function FormProduct({ type, hide, uuid }: FormPurchaseProps) {
         });
         dispatch({ type: "RESET" });
         hide();
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
       } finally {
         setTouched(true);

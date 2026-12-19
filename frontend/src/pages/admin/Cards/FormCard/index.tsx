@@ -10,7 +10,6 @@ import {
 import { cardReducer, initialCardState } from "@reducer/customers/cardReducer";
 import useCardService from "@service/customers/useCardService";
 import { useReducer, useState } from "react";
-import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
 
 function FormCard({ hide }: { hide: () => void }) {
@@ -34,7 +33,7 @@ function FormCard({ hide }: { hide: () => void }) {
       });
       dispatch({ type: "RESET" });
       hide();
-    } catch (error: ApiError | any) {
+    } catch (error: unknown) {
       if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
     } finally {
       setTouched(true);

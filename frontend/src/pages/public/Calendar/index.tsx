@@ -4,6 +4,7 @@ import { SummaryEvent } from "@data/events/Event";
 import useEventService from "@service/events/useEventService";
 import { initialPageState, pageReducer } from "@reducer/pageReducer";
 import { ImageSVG } from "@/assets/svg";
+import { useEventContext } from "@context/EventContext/useEventContext";
 
 function Calendar() {
   const [page, pageDispatch] = useReducer(
@@ -12,7 +13,7 @@ function Calendar() {
   );
   const [events, setEvents] = useState<SummaryEvent[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
-
+  const { selectEvent } = useEventContext()
   const { getEvents } = useEventService();
 
   useEffect(() => {
@@ -53,6 +54,10 @@ function Calendar() {
     fetchEvents(page.number);
   }, [page.number, getEvents]);
 
+  const handleEvent = async (eventUuid : string) => {
+    selectEvent(eventUuid);
+  }
+
   return (
     <div className={styles.background}>
       <div className={styles.headerBackground}>
@@ -63,7 +68,7 @@ function Calendar() {
 
       <ul className={styles.list}>
         {events.map((event) => (
-          <li key={event.uuid}>
+          <li key={event.uuid} onClick={() => handleEvent(event.uuid)}>
             <div className={styles.frame}>
               {event.bannerImg ? (
                 <img

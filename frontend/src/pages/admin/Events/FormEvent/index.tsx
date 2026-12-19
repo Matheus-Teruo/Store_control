@@ -12,7 +12,6 @@ import { CheckSVG, XSVG } from "@/assets/svg";
 import { EventStatus, EventType } from "@data/events/Event";
 import { MessageType, useAlertsContext } from "@context/AlertsContext/useAlertsContext";
 import { useUserContext } from "@context/UserContext/useUserContext";
-import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
 import Button from "@/components/utils/Button";
 import { ButtonHTMLType } from "@/components/utils/Button/ButtonHTMLType";
@@ -78,7 +77,7 @@ function FormEvent({ type, hide, uuid }: FormEventProps) {
       });
       dispatch({ type: "RESET" });
       hide();
-    } catch (error: ApiError | any) {
+    } catch (error: unknown) {
       if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
     } finally {
       setTouched(true);
@@ -100,7 +99,7 @@ function FormEvent({ type, hide, uuid }: FormEventProps) {
         });
         dispatch({ type: "RESET" });
         hide();
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
       } finally {
         setTouched(true);

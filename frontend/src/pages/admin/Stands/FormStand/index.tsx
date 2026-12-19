@@ -20,7 +20,6 @@ import { CheckSVG, XSVG } from "@/assets/svg";
 import GlassBackground from "@/components/GlassBackground";
 import Stand from "@data/stands/Stand";
 import activeConfig from "@/config/activeConfig";
-import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
 
 type FormStandProps = {
@@ -79,13 +78,13 @@ function FormStand({ type, hide, uuid }: FormStandProps) {
             message: `Create stand: ${register.registerName}, with stand: ${register.summaryStand !== undefined ? register.summaryStand.standName : "não definido"}`,
             type: MessageType.OK,
           });
-        } catch (error: ApiError | any) {
+        } catch (error: unknown) {
           if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
         }
       }
       dispatch({ type: "RESET" });
       hide();
-    } catch (error: ApiError | any) {
+    } catch (error: unknown) {
       if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
     } finally {
       setTouched(true);
@@ -107,7 +106,7 @@ function FormStand({ type, hide, uuid }: FormStandProps) {
         });
         dispatch({ type: "RESET" });
         hide();
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
       } finally {
         setTouched(true);

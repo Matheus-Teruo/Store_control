@@ -12,6 +12,16 @@ export function isUserUnlogged(
   return user !== null && user === "unlogged";
 }
 
+export function isVoluntaryLogged(voluntary: Voluntary | null | "notRelated"): voluntary is Voluntary {
+  return voluntary !== null && voluntary !== "notRelated";
+}
+
+export function isVoluntaryUnlogged(
+  voluntary: Voluntary | null | "notRelated",
+): voluntary is "notRelated" {
+  return voluntary !== null && voluntary === "notRelated";
+}
+
 export function hasFunction(
   userFunction: SummaryFunction | null | undefined,
   admin?: VoluntaryRole,

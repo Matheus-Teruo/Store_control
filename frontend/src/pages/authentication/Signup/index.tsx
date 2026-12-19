@@ -27,7 +27,6 @@ import {
   UserSVG,
   UserXSVG,
 } from "@/assets/svg";
-import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
 
 function Signup() {
@@ -37,7 +36,7 @@ function Signup() {
   const [touched, setTouched] = useState<boolean>(false);
   const { addNotification } = useAlertsContext();
   const { login } = useUserContext();
-  const { signupVoluntary } = useUserService();
+  const { signupUser } = useUserService();
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -46,21 +45,16 @@ function Signup() {
       try {
         setWaitingFetch(true);
         setTouched(false);
-        const voluntary = await signupVoluntary(signupPayload(state));
+        const user = await signupUser(signupPayload(state));
         addNotification({
           title: "Signup Success",
-          message: `Create user ${voluntary.username} and logged`,
+          message: `Create user ${user.firstName} and logged`,
           type: MessageType.OK,
         });
-        login({
-          uuid: voluntary.uuid,
-          firstName: voluntary.fullname.split(" ")[0],
-          summaryFunction: voluntary.summaryFunction,
-          voluntaryRole: voluntary.voluntaryRole,
-        });
+        login(user);
         dispatch({ type: "RESET" });
         navigate("/workspace", { replace: true });
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
       } finally {
         setTouched(true);

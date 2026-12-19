@@ -18,7 +18,6 @@ import { CheckSVG, XSVG } from "@/assets/svg";
 import GlassBackground from "@/components/GlassBackground";
 import Register from "@data/registers/Register";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
-import ApiError from "@data/Error";
 
 type FormRegisterProps = {
   type: "create" | "update";
@@ -66,7 +65,7 @@ function FormRegister({ type, hide, uuid }: FormRegisterProps) {
       });
       dispatch({ type: "RESET" });
       hide();
-    } catch (error: ApiError | any) {
+    } catch (error: unknown) {
       if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
     } finally {
       setTouched(true);
@@ -90,7 +89,7 @@ function FormRegister({ type, hide, uuid }: FormRegisterProps) {
         });
         dispatch({ type: "RESET" });
         hide();
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
       } finally {
         setTouched(true);

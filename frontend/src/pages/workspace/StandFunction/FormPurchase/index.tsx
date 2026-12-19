@@ -5,7 +5,6 @@ import {
   MessageType,
   useAlertsContext,
 } from "@context/AlertsContext/useAlertsContext";
-import ApiError from "@data/Error";
 import { CreatePurchase } from "@data/operations/Purchase";
 import { SummaryProduct } from "@data/stands/Product";
 import {
@@ -60,7 +59,7 @@ function FormPurchase({ reducer }: FormPurchaseProps) {
         type: MessageType.OK,
       });
       dispatch({ type: "RESET" });
-    } catch (error: ApiError | any) {
+    } catch (error: unknown) {
       if (isApiError(error)) {
           addNotification({
           title: "Create Purchase Fail",

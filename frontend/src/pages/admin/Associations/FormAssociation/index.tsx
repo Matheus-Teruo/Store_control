@@ -18,7 +18,6 @@ import { useEffect, useReducer, useState } from "react";
 import { CheckSVG, XSVG } from "@/assets/svg";
 import GlassBackground from "@/components/GlassBackground";
 import Association from "@data/stands/Association";
-import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
 
 type FormAssociationProps = {
@@ -77,7 +76,7 @@ function FormAssociation({ type, hide, uuid }: FormAssociationProps) {
       });
       dispatch({ type: "RESET" });
       hide();
-    } catch (error: ApiError | any) {
+    } catch (error: unknown) {
       if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
     } finally {
       setTouched(true);
@@ -101,7 +100,7 @@ function FormAssociation({ type, hide, uuid }: FormAssociationProps) {
         });
         dispatch({ type: "RESET" });
         hide();
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
       } finally {
         setTouched(true);

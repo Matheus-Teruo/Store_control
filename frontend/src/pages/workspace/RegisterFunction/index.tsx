@@ -24,7 +24,6 @@ import { PaymentType } from "@data/operations/Recharge";
 import { initialPageState, pageReducer } from "@reducer/pageReducer";
 import PageSelect from "@/components/selects/PageSelect";
 import { isApiError } from "@/utils/checkApiResponse";
-import ApiError from "@data/Error";
 
 function RegisterFunction() {
   const [products, setProducts] = useState<SummaryProduct[]>([]);
@@ -76,7 +75,7 @@ function RegisterFunction() {
           type: MessageType.OK,
         });
         dispatch({ type: "RESET" });
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) {
           addNotification({
             title: "Create Recharge Fail",

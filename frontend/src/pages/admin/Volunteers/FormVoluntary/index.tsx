@@ -19,7 +19,6 @@ import { VoluntaryRole } from "@data/users/Voluntary";
 import GlassBackground from "@/components/GlassBackground";
 import { CheckSVG, XSVG } from "@/assets/svg";
 import { VoluntaryRoleMetadata } from "@/components/selects/RoleSelect/voluntaryRoleMetadata";
-import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
 
 type FormVoluntaryProps = {
@@ -72,12 +71,12 @@ function FormVoluntary({
       );
       addNotification({
         title: "Update Voluntary Function Success",
-        message: `Update voluntary ${voluntary.fullname} to function: ${voluntary.summaryFunction}`,
+        message: `Update voluntary ${voluntary.summaryFunction?.functionName} to function: ${voluntary.summaryFunction}`,
         type: MessageType.OK,
       });
       dispatch({ type: "RESET" });
       hide();
-    } catch (error: ApiError | any) {
+    } catch (error: unknown) {
       if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
     } finally {
       setWaitingFetch("");
@@ -94,12 +93,12 @@ function FormVoluntary({
         );
         addNotification({
           title: "Update Voluntary Role Success",
-          message: `Update voluntary ${voluntary.fullname} to role: ${voluntary.voluntaryRole}`,
+          message: `Update voluntary ${voluntary.summaryFunction?.functionName} to role: ${voluntary.voluntaryRole}`,
           type: MessageType.OK,
         });
         dispatch({ type: "RESET" });
         hide();
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
       } finally {
         setWaitingFetch("");
@@ -114,12 +113,12 @@ function FormVoluntary({
         const voluntary = await updatePassword(state.uuid);
         addNotification({
           title: "Updated Password Success",
-          message: `Updated password to username: ${voluntary.username}`,
+          message: `Updated password to username: ${voluntary.summaryFunction?.functionName}`,
           type: MessageType.OK,
         });
         dispatch({ type: "RESET" });
         hide();
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
       } finally {
         setConfirm("");

@@ -39,7 +39,7 @@ public class UserService {
     return user;
   }
 
-  public User takeVoluntaryByUuid(UUID uuid){
+  public User takeUserByUuid(UUID uuid){
     User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
     validation.checkUserPermission(uuid, user);
     return repository.findByIdValidTrue(uuid)

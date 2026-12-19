@@ -4,7 +4,14 @@ export default interface User {
   userRole: UserRole;
 }
 
-export default interface UserSummary {
+export interface UserDetails {
+  uuid: string;
+  username: string;
+  fullname: string;
+  userRole: UserRole;
+}
+
+export interface UserSummary {
   uuid: string;
   fullname: string;
   userRole: UserRole;
@@ -20,6 +27,13 @@ export interface SignupUser {
 export interface LoginUser {
   username: string;
   password: string;
+}
+
+export interface UserUpdate {
+  uuid: string;
+  username: string;
+  password: string; 
+  fullname: string;
 }
 
 export enum UserRole {

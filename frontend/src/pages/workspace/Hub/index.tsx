@@ -4,8 +4,8 @@ import {
   isRegister,
   isManager,
   isSeller,
-  isUserLogged,
   isUserUnlogged,
+  isVoluntaryLogged,
 } from "@/utils/checkAuthentication";
 import Logo from "@/assets/image/LogoStoreControl.png";
 import { useUserContext } from "@context/UserContext/useUserContext";
@@ -13,9 +13,12 @@ import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { VoluntaryRole } from "@data/users/Voluntary";
 import activeConfig from "@/config/activeConfig";
+import { useEventContext } from "@context/EventContext/useEventContext";
+import configs from "@/config/config";
 
 function Hub() {
   const { user } = useUserContext();
+  const { event, voluntary } = useEventContext();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -25,9 +28,9 @@ function Hub() {
   }, [navigate, user]);
 
   const shouldShowRechargeLink =
-    (!activeConfig.enableCard && isAdmin(user)) ||
-    (isUserLogged(user) &&
-      isRegister(user.summaryFunction, user.voluntaryRole));
+    (event && !configs[event?.eventType] && isAdmin(user)) ||
+    (isVoluntaryLogged(voluntary) &&
+      isRegister(voluntary.summaryFunction, voluntary.voluntaryRole));
 
   return (
     <div className={styles.background}>
@@ -37,15 +40,15 @@ function Hub() {
           alt="Logo: imagem circular com um rosto de raposa no meio"
         />
       </Link>
-      {isUserLogged(user) &&
-        (isSeller(user.summaryFunction, user.voluntaryRole) ||
-          isRegister(user.summaryFunction, user.voluntaryRole)) && (
+      {isVoluntaryLogged(voluntary) &&
+        (isSeller(voluntary.summaryFunction, voluntary.voluntaryRole) ||
+          isRegister(voluntary.summaryFunction, voluntary.voluntaryRole)) && (
           <h2>Função</h2>
         )}
       <ul className={styles.home}>
-        {isUserLogged(user) && (
+        {isVoluntaryLogged(voluntary) && (
           <>
-            {isSeller(user.summaryFunction, user.voluntaryRole) &&
+            {isSeller(voluntary.summaryFunction, voluntary.voluntaryRole) &&
               activeConfig.enableOrder && (
                 <li className={styles.liSales}>
                   <Link className={styles.links} to="/workspace/sales">
@@ -53,7 +56,7 @@ function Hub() {
                   </Link>
                 </li>
               )}
-            {isSeller(user.summaryFunction, user.voluntaryRole) &&
+            {isSeller(voluntary.summaryFunction, voluntary.voluntaryRole) &&
               !activeConfig.enableOrder && (
                 <li className={styles.liSales}>
                   <Link className={styles.links} to="/workspace/sales">
@@ -62,22 +65,22 @@ function Hub() {
                 </li>
               )}
             {activeConfig.enableCard &&
-              isRegister(user.summaryFunction, user.voluntaryRole) && (
+              isRegister(voluntary.summaryFunction, voluntary.voluntaryRole) && (
                 <li className={styles.liCashier}>
                   <Link className={styles.links} to="/workspace/registers">
                     Caixa
                   </Link>
                 </li>
               )}
-            {isSeller(user.summaryFunction, user.voluntaryRole) && (
+            {isSeller(voluntary.summaryFunction, voluntary.voluntaryRole) && (
               <li className={styles.liProducts}>
                 <Link className={styles.links} to="/workspace/products">
                   Produtos
                 </Link>
               </li>
             )}
-            {!isSeller(user.summaryFunction, user.voluntaryRole) &&
-              !isRegister(user.summaryFunction, user.voluntaryRole) && (
+            {!isSeller(voluntary.summaryFunction, voluntary.voluntaryRole) &&
+              !isRegister(voluntary.summaryFunction, voluntary.voluntaryRole) && (
                 <li className={styles.liDefault}>
                   <h3>Bem vindo</h3>
                   <p>
@@ -89,11 +92,11 @@ function Hub() {
           </>
         )}
       </ul>
-      {isUserLogged(user) && user.voluntaryRole === VoluntaryRole.MANAGEMENT ? (
+      {isVoluntaryLogged(voluntary) && voluntary.voluntaryRole === VoluntaryRole.MANAGEMENT ? (
         <h2>Gerente</h2>
       ) : (
-        isUserLogged(user) &&
-        user.voluntaryRole === VoluntaryRole.ADMIN && <h2>Administrador</h2>
+        isVoluntaryLogged(voluntary) &&
+        voluntary.voluntaryRole === VoluntaryRole.ADMIN && <h2>Administrador</h2>
       )}
       {isManager(user) && (
         <ul className={styles.manager}>
@@ -135,8 +138,8 @@ function Hub() {
               </Link>
             </li>
           )}
-          {isUserLogged(user) &&
-            isSeller(user.summaryFunction, user.voluntaryRole) && (
+          {isVoluntaryLogged(voluntary) &&
+            isSeller(voluntary.summaryFunction, voluntary.voluntaryRole) && (
               <>
                 <li
                   className={

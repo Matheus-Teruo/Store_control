@@ -57,7 +57,7 @@ function EventProvider({ children }: { children: React.ReactNode }) {
       setVoluntary("notRelated");
       console.log(error);
     }
-  }, [getVoluntaryByEventUuid]);
+  }, [getEventSilent, getVoluntaryByEventUuid]);
 
   const unselectEvent = () => {
     setEvent(null);
@@ -68,7 +68,7 @@ function EventProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (event) checkFunction(event?.uuid);
-  }, [checkFunction]);
+  }, [event, checkFunction]);
 
   return (
     <EventContext.Provider

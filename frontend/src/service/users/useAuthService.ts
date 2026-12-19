@@ -28,7 +28,7 @@ const useAuthService = () => {
       silentRequest(() =>
         api.get<User>("/auth/check").then((res) => res.data),
       ),
-    [api, safeRequest],
+    [api, silentRequest],
   );
 
   const logoutUser = useCallback(

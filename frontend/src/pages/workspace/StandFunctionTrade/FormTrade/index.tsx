@@ -33,7 +33,6 @@ import { cartPacking, takeStandUuid } from "@/utils/cartCompactor";
 import ComponentWrapper from "@/components/ComponentWrapper";
 import CardInput from "@/components/utils/CardInput";
 import activeConfig from "@/config/activeConfig";
-import ApiError from "@data/Error";
 import { isApiError } from "@/utils/checkApiResponse";
 
 type FormTradeProps = {
@@ -143,7 +142,7 @@ function FormTrade({
         setConfirmFinalization(false);
         hide();
         dispatch({ type: "RESET" });
-      } catch (error: ApiError | any) {
+      } catch (error: unknown) {
         if (isApiError(error)) {
           addNotification({
             title: "Compra Falhou",

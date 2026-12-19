@@ -36,7 +36,7 @@ export const useSafeRequest = () => {
         throw error;
       }
     },
-    [handleApiError],
+    [],
   );
 
   return {

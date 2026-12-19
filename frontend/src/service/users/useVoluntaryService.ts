@@ -89,18 +89,6 @@ const useVoluntaryService = () => {
     [api, safeRequest],
   );
 
-  const updatePassword = useCallback(
-    async (voluntaryUuid: string): Promise<Voluntary> =>
-      safeRequest(() =>
-        api
-          .put<Voluntary>("/volunteers/forgot-password", {
-            uuid: voluntaryUuid,
-          })
-          .then((res) => res.data),
-      ),
-    [api, safeRequest],
-  );
-
   const deleteVoluntary = useCallback(
     async (voluntaryUuid: string): Promise<void> =>
       safeRequest(() =>
@@ -119,7 +107,6 @@ const useVoluntaryService = () => {
     getListVolunteers,
     updateVoluntaryFunction,
     updateVoluntaryRole,
-    updatePassword,
     deleteVoluntary,
   };
 };

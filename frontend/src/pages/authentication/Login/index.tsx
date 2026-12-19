@@ -23,7 +23,6 @@ import {
   UserSVG,
   UserXSVG,
 } from "@/assets/svg";
-import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
 
 function Login() {
@@ -33,7 +32,7 @@ function Login() {
   const [touched, setTouched] = useState<boolean>(false);
   const { addNotification } = useAlertsContext();
   const { login } = useUserContext();
-  const { loginVoluntary } = useUserService();
+  const { loginUser } = useUserService();
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -42,7 +41,7 @@ function Login() {
       setWaitingFetch(true);
       setTouched(false);
       setMessageError({});
-      const user = await loginVoluntary(loginPayload(state));
+      const user = await loginUser(loginPayload(state));
       addNotification({
         title: "Login Success",
         message: `User ${state.username} logged`,
@@ -51,7 +50,7 @@ function Login() {
       login(user);
       dispatch({ type: "RESET" });
       navigate("/workspace", { replace: true });
-    } catch (error: ApiError | any) {
+    } catch (error: unknown) {
       if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
     } finally {
       setTouched(true);

@@ -2,8 +2,7 @@ import styles from "./User.module.scss";
 import { ReactElement, useEffect, useReducer, useState } from "react";
 import Button from "@/components/utils/Button";
 import Input from "@/components/utils/AuthInput";
-import useVoluntaryService from "@service/users/useVoluntaryService";
-import Voluntary, { VoluntaryRole } from "@data/users/Voluntary";
+import { UserDetails, UserRole } from "@data/users/User";
 import { useUserContext } from "@context/UserContext/useUserContext";
 import { useNavigate } from "react-router-dom";
 import {
@@ -14,7 +13,6 @@ import { isUserLogged, isUserUnlogged } from "@/utils/checkAuthentication";
 import { initialUserState, userReducer } from "@reducer/users/userReducer";
 import {
   AwardSVG,
-  BadgeSVG,
   CheckSVG,
   CircleSVG,
   FaceFrownSVG,
@@ -29,38 +27,37 @@ import {
   XSVG,
 } from "@/assets/svg";
 import { ButtonHTMLType } from "@/components/utils/Button/ButtonHTMLType";
-import ApiError from "@data/Error";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
+import useUserService from "@service/users/useUserService";
 
-const voluntaryInitialValue: Voluntary = {
+const userInitialValue: UserDetails = {
   uuid: "",
-  username: "username",
-  fullname: "fullname",
-  summaryFunction: undefined,
-  voluntaryRole: VoluntaryRole.VOLUNTARY,
+  username: "",
+  fullname: "",
+  userRole: UserRole.USER,
 };
 
-const VoluntaryRoleMetadata: Record<
-  VoluntaryRole,
+const UserRoleMetadata: Record<
+  UserRole,
   { label: string; icon: ReactElement }
 > = {
-  [VoluntaryRole.VOLUNTARY]: {
-    label: "Voluntario",
+  [UserRole.USER]: {
+    label: "Normal",
     icon: <CircleSVG />,
   },
-  [VoluntaryRole.MANAGEMENT]: {
+  [UserRole.MANAGEMENT]: {
     label: "Gerente",
     icon: <AwardSVG />,
   },
-  [VoluntaryRole.ADMIN]: {
+  [UserRole.ADMIN]: {
     label: "Administrador",
     icon: <ToolSVG />,
   },
 };
 
 function User() {
-  const [userProperties, setUserProperties] = useState<Voluntary>(
-    voluntaryInitialValue,
+  const [userProperties, setUserProperties] = useState<UserDetails>(
+    userInitialValue,
   );
   const [state, dispatch] = useReducer(userReducer, initialUserState);
   const [update, setUpdate] = useState<
@@ -73,29 +70,29 @@ function User() {
   const [touched, setTouched] = useState<boolean>(false);
   const { addNotification } = useAlertsContext();
   const { user, logout } = useUserContext();
-  const { getVoluntary, updateVoluntary } = useVoluntaryService();
+  const { readUser, updateUser } = useUserService();
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchVoluntary = async () => {
       if (isUserLogged(user)) {
-        const voluntary = await getVoluntary(user.uuid);
-        if (voluntary) {
-          setUserProperties(voluntary);
+        const userResponse = await readUser(user.uuid);
+        if (userResponse) {
+          setUserProperties(userResponse);
         }
       } else if (isUserUnlogged(user)) {
         navigate("/");
       }
     };
     fetchVoluntary();
-  }, [user, navigate, getVoluntary]);
+  }, [user, navigate, readUser]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       setWaitingFetch(update);
       setTouched(false);
-      const voluntary = await updateVoluntary({
+      const userResponse = await updateUser({
         uuid: userProperties.uuid,
         username: update === "username" ? state.username : undefined,
         password: update === "password" ? state.password : undefined,
@@ -108,8 +105,8 @@ function User() {
       });
       dispatch({ type: "RESET" });
       setUpdate("");
-      setUserProperties(voluntary);
-    } catch (error: ApiError | any) {
+      setUserProperties(userResponse);
+    } catch (error: unknown) {
       if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
     } finally {
       setTouched(true);
@@ -211,7 +208,7 @@ function User() {
           </div>
         )}
       </div>
-      <div className={styles.field}>
+      {/* <div className={styles.field}>
         <p className={styles.title}>Função</p>
         {userProperties.summaryFunction ? (
           <div className={styles.value}>
@@ -225,12 +222,12 @@ function User() {
             <p className={styles.functionNone}>Sem função</p>
           </div>
         )}
-      </div>
+      </div> */}
       <div className={styles.field}>
         <p className={styles.title}>Permissão</p>
         <div className={styles.value}>
-          {VoluntaryRoleMetadata[userProperties.voluntaryRole].icon}
-          <p>{VoluntaryRoleMetadata[userProperties.voluntaryRole].label}</p>
+          {UserRoleMetadata[userProperties.userRole].icon}
+          <p>{UserRoleMetadata[userProperties.userRole].label}</p>
         </div>
       </div>
       <div className={styles.field}>
