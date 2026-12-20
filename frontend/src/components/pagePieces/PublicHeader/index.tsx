@@ -1,5 +1,4 @@
 import styles from "./PublicHeader.module.scss";
-import activeConfig from "@/config/activeConfig";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import Logo from "@/assets/image/LogoStoreControl.png";
 
@@ -16,25 +15,13 @@ function PublicHeader() {
             />
           </Link>
           <ul className={styles.navigate}>
-            <Link to="/menu">
+            <Link to="/calendar">
               <h2
-                className={`${styles.title} ${location.pathname === "/menu" && styles.selected}`}
+                className={`${styles.title} ${location.pathname === "/calendar" && styles.selected}`}
               >
-                Cardápio
+                Calendário
               </h2>
             </Link>
-            {activeConfig.enableCard &&
-              (location.pathname.startsWith("/card") ? (
-                <li>
-                  <h2 className={`${styles.title} ${styles.selected}`}>
-                    Cartão
-                  </h2>
-                </li>
-              ) : (
-                <Link to="/card">
-                  <h2 className={styles.title}>Cartão</h2>
-                </Link>
-              ))}
           </ul>
           <div className={styles.spaceHolder} />
         </div>

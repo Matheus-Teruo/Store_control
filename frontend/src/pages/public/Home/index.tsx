@@ -19,9 +19,12 @@ function Home() {
           />
         </div>
         <div className={styles.section}>
-          <Link className={`${styles.link} ${styles.linkMenu}`} to="/menu">
-            <span>Cardápio</span>
+          <Link className={`${styles.link} ${styles.linkMenu}`} to="/calendar">
+            <span>Calendário de Eventos</span>
           </Link>
+          {/* <Link className={`${styles.link} ${styles.linkMenu}`} to="/menu">
+            <span>Cardápio</span>
+          </Link> */}
           {activeConfig.enableCard && (
             <Link className={`${styles.link} ${styles.linkMenu}`} to="/card">
               <span>Cartão</span>
@@ -31,9 +34,9 @@ function Home() {
             <>
               <Link
                 className={`${styles.link} ${styles.linkMenu}`}
-                to="/workspace"
+                to="/admin/events"
               >
-                <span>Funções</span>
+                <span>Operacional</span>
               </Link>
               <Link
                 className={`${styles.link} ${styles.linkMenu}`}

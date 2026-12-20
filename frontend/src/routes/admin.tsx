@@ -1,4 +1,5 @@
 import AdminHeader from "@/components/pagePieces/AdminHeader";
+import AdminEventHeader from "@/components/pagePieces/AdminEventHeader";
 import Associations from "@/pages/admin/Associations";
 import Cards from "@/pages/admin/Cards";
 import Stands from "@/pages/admin/Stands";
@@ -12,10 +13,12 @@ function AdminRoutesComponent() {
   return (
     <Routes>
       <Route path="tags" element={<Tags />} />
+      <Route path="" element={<AdminEventHeader />}>
+        <Route path="events" element={<Events />} />
+      </Route>
       <Route path="" element={<AdminHeader />}>
         <Route path="associations" element={<Associations />} />
         <Route path="cards" element={<Cards />} />
-        <Route path="events" element={<Events />} />
         <Route path="stands" element={<Stands />} />
         <Route path="registers" element={<Registers />} />
         <Route path="volunteers" element={<Volunteers />} />

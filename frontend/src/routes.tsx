@@ -7,6 +7,7 @@ import Card from "./pages/public/Card";
 import AuthPage from "./components/pagePieces/AuthBackground";
 import NotificationManager from "./components/NotificationManager";
 import PublicHeader from "./components/pagePieces/PublicHeader";
+import PublicEventHeader from "./components/pagePieces/PublicEventHeader";
 import NotFound from "./pages/NotFound";
 import Home from "./pages/public/Home";
 import { Suspense, lazy } from "react";
@@ -24,9 +25,11 @@ function AppRouter() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/" element={<PublicHeader />}>
-        <Route path="/card" element={<Card />} />
-          <Route path="/card/:cardID" element={<Card />} />
           <Route path="/calendar" element={<Calendar />} />
+        </Route>
+        <Route path="/" element={<PublicEventHeader />}>
+          <Route path="/card" element={<Card />} />
+          <Route path="/card/:cardID" element={<Card />} />
           <Route path="/menu" element={<Menu />} />
         </Route>
         <Route path="/auth" element={<AuthPage />}>

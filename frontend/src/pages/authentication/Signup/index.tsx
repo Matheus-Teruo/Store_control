@@ -53,7 +53,7 @@ function Signup() {
         });
         login(user);
         dispatch({ type: "RESET" });
-        navigate("/workspace", { replace: true });
+        navigate("/", { replace: true });
       } catch (error: unknown) {
         if (isApiError(error)) setMessageError(mapFieldErrors(error.fields));
       } finally {
