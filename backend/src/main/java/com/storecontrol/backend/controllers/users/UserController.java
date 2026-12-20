@@ -29,11 +29,11 @@ public class UserController {
 
   private final UserService service;
 
-  @GetMapping("/{userUuid}")
+  @GetMapping("/{uuid}")
   public ResponseEntity<ResponseUserDetails> readUserDetails(
-      @PathVariable @Valid UUID userUuid
+      @PathVariable @Valid UUID uuid
   ) {
-    var response = new ResponseUserDetails(service.takeUserByUuid(userUuid));
+    var response = new ResponseUserDetails(service.takeUserByUuid(uuid));
 
     return ResponseEntity.ok(response);
   }
