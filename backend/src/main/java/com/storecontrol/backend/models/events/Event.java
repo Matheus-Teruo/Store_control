@@ -43,6 +43,7 @@ public class Event {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "event_type", nullable = false, length = 100)
     private EventTypeEnum eventType;
 
@@ -65,7 +66,7 @@ public class Event {
         this.eventName = request.eventName();
         this.slug = request.slug();
         this.description = request.description();
-        this.eventType = request.eventType();
+        this.eventType = EventTypeEnum.fromString(request.eventType());
         this.location = request.location();
         this.startDate = request.startDate();
         this.endDate = request.endDate();
@@ -84,7 +85,7 @@ public class Event {
             this.description = request.description();
         }
         if (request.eventType() != null) {
-            this.eventType = request.eventType();
+            this.eventType = EventTypeEnum.fromString(request.eventType());
         }
         if (request.location() != null) {
             this.slug = request.location();
@@ -96,7 +97,7 @@ public class Event {
             this.endDate = request.endDate();
         }
         if (request.status() != null) {
-            this.status = request.status();
+            this.status = EventStatus.fromString(request.status());
         }
     }
 

@@ -20,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 import com.storecontrol.backend.models.events.request.CreateEventRequest;
 import com.storecontrol.backend.models.events.request.UpdateEventRequest;
 import com.storecontrol.backend.models.events.response.EventResponse;
+import com.storecontrol.backend.models.events.response.EventSummaryAdminResponse;
 import com.storecontrol.backend.models.events.response.EventSummaryResponse;
 import com.storecontrol.backend.models.stands.products.response.UploadResponse;
 import com.storecontrol.backend.services.events.EventService;
@@ -61,6 +62,14 @@ public class EventController {
     var events = service.pageEvents(pageable);
 
     var response = events.map(EventSummaryResponse::new);
+    return ResponseEntity.ok(response);
+  }
+
+  @GetMapping("/page-admin")
+  public ResponseEntity<Page<EventSummaryAdminResponse>> readEventsAdmin(Pageable pageable) {
+    var events = service.pageEvents(pageable);
+
+    var response = events.map(EventSummaryAdminResponse::new);
     return ResponseEntity.ok(response);
   }
 

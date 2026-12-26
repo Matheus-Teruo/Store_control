@@ -19,4 +19,8 @@ public enum EventStatus {
         }
         throw new IllegalArgumentException("No event status found from the passed String");
     }
+
+    public String toLowerCase() {
+        return this.eventStatusLower;
+    };
 }

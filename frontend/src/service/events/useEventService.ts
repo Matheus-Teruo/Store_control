@@ -3,6 +3,7 @@ import { useSafeRequest } from "@/axios/useHandleRequest";
 import Event, {
   CreateEvent,
   SummaryEvent,
+  SummaryEventAdmin,
   UpdateEvent,
 } from "@data/events/Event";
 import { PaginatedResponse } from "@service/PagesType";
@@ -53,6 +54,22 @@ const useEventService = () => {
     [api, safeRequest],
   );
 
+  const getEventsAdmins = useCallback(
+    async (
+      page?: number,
+      size?: number,
+      sort?: string,
+    ): Promise<PaginatedResponse<SummaryEventAdmin>> =>
+      safeRequest(() =>
+        api
+          .get<PaginatedResponse<SummaryEventAdmin>>("events/page-admin", {
+            params: { page, size, sort },
+          })
+          .then((res) => res.data),
+      ),
+    [api, safeRequest],
+  );
+
   const listEvents = useCallback(
     async (): Promise<SummaryEvent[]> =>
       safeRequest(() =>
@@ -80,6 +97,7 @@ const useEventService = () => {
   return {
     createEvent,
     getEvent,
+    getEventsAdmins,
     getEventSilent,
     getEvents,
     listEvents,

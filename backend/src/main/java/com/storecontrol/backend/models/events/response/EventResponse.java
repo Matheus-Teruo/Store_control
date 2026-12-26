@@ -3,8 +3,6 @@ package com.storecontrol.backend.models.events.response;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-import com.storecontrol.backend.models.enumerate.EventStatus;
-import com.storecontrol.backend.models.enumerate.EventTypeEnum;
 import com.storecontrol.backend.models.events.Event;
 
 public record EventResponse(
@@ -13,11 +11,11 @@ public record EventResponse(
     String slug,
     String bannerImg,
     String description,
-    EventTypeEnum eventType,
+    String eventType,
     String location,
     LocalDateTime startDate,
     LocalDateTime endDate,
-    EventStatus status
+    String status
 ) {
     public EventResponse(Event event){
         this(
@@ -26,11 +24,11 @@ public record EventResponse(
             event.getSlug(),
             event.getBannerImg(),
             event.getDescription(),
-            event.getEventType(),
+            event.getEventType().toLowerCase(),
             event.getLocation(),
             event.getStartDate(),
             event.getEndDate(),
-            event.getStatus()
+            event.getStatus().toLowerCase()
         );
     }
 }

@@ -9,7 +9,7 @@ import {
 } from "@reducer/events/eventReducer";
 import useEventService from "@service/events/useEventService";
 import { CheckSVG, XSVG } from "@/assets/svg";
-import { EventStatus, EventType } from "@data/events/Event";
+import { EVENT_STATUS_LABELS, EVENT_TYPE_LABELS, EventStatus, EventType } from "@data/events/Event";
 import { MessageType, useAlertsContext } from "@context/AlertsContext/useAlertsContext";
 import { useUserContext } from "@context/UserContext/useUserContext";
 import { isApiError, mapFieldErrors } from "@/utils/checkApiResponse";
@@ -22,18 +22,6 @@ type FormEventProps = {
   type: "create" | "update";
   hide: () => void;
   uuid?: string;
-};
-
-const EVENT_TYPE_LABELS: Record<EventType, string> = {
-  [EventType.SIMPLE]: "Simples",
-  [EventType.ORDER]: "Pedido",
-  [EventType.TOKEN]: "Ficha / Token",
-};
-
-const EVENT_STATUS_LABELS: Record<EventStatus, string> = {
-  [EventStatus.PLANNING]: "Planejamento",
-  [EventStatus.ACTIVE]: "Ativo",
-  [EventStatus.FINISHED]: "Finalizado",
 };
 
 function FormEvent({ type, hide, uuid }: FormEventProps) {

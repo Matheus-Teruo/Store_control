@@ -3,9 +3,6 @@ package com.storecontrol.backend.models.events.request;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-import com.storecontrol.backend.models.enumerate.EventStatus;
-import com.storecontrol.backend.models.enumerate.EventTypeEnum;
-
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -25,13 +22,15 @@ public record UpdateEventRequest(
     @Pattern(regexp = "^[\\p{L}\\p{N}\\s/:;,.!()?\\\\-]*$", message = "{request.validation.updateEvent.description.pattern}")
     String description,
 
-    EventTypeEnum eventType,
+    @Pattern(regexp = "^(simple|order|token)$")
+    String eventType,
     
     @Size(min = 3, message = "{request.validation.createEvent.slug.size}")
     @Pattern(regexp = "^[\\p{L}\\p{N}\\s,-]*$", message = "{request.validation.createEvent.slug.pattern}")
     String location,
 
-    EventStatus status,
+    @Pattern(regexp = "^(planning|active|finished)$")
+    String status,
 
     LocalDateTime startDate,
 

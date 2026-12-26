@@ -22,6 +22,16 @@ export interface SummaryEvent {
   status: EventStatus;
 }
 
+export interface SummaryEventAdmin {
+  uuid: string;
+  eventName: string;
+  slug: string;
+  bannerImg: string;
+  eventType: EventType;
+  location: string;
+  status: EventStatus;
+}
+
 export interface CreateEvent {
   eventName: string;
   slug: string;
@@ -55,3 +65,15 @@ export enum EventStatus {
   ACTIVE = "active",
   FINISHED = "finished",
 }
+
+export const EVENT_TYPE_LABELS: Record<EventType, string> = {
+  [EventType.SIMPLE]: "Simples",
+  [EventType.ORDER]: "Pedido",
+  [EventType.TOKEN]: "Ficha / Token",
+};
+
+export const EVENT_STATUS_LABELS: Record<EventStatus, string> = {
+  [EventStatus.PLANNING]: "Planejamento",
+  [EventStatus.ACTIVE]: "Ativo",
+  [EventStatus.FINISHED]: "Finalizado",
+};
